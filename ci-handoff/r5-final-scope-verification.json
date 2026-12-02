@@ -1,0 +1,16 @@
+{
+  "verification": "passed",
+  "sha256": "9c3738034f635dbe8dcc958086af3a14e2f5e6870ded0e27dc1f1d3e8c99dcf6",
+  "bytes": 140249233,
+  "macho_count": 90,
+  "profile_count": 5,
+  "same_single_device": true,
+  "executable_modes_count": 6,
+  "primary_certificate_matches": true,
+  "all_three_factory_contexts_verified": true,
+  "oauth_url_types_preserved": true,
+  "device_installation": "not tested",
+  "apple_music_runtime": "not tested",
+  "realmoji_registration_sending": "not tested",
+  "posting": "not tested"
+}

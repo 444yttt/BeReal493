@@ -1,10 +1,20 @@
 # BeReal 4.93.0 camera-roll adapter
 
-R5 is in development: scoped music-credential persistence repair, preserved OAuth callbacks and one-photo RealMoji capture replacement. Local Python checks passed; native/Simulator/signing/delivery gates are pending. The R4 link below remains the current verified delivery.
+R5 is signed and formally independently verified: RealMoji gallery capture, a scoped Spotify credential-storage repair, preserved OAuth callbacks and avoidance of visible music-search inputs. The exact-source UIKit74/58 gate, Site version 15 deployment and complete owner-private HTTPS verification passed. **Apple Music has not been restored:** the successful owned-App-ID API readback still lists zero MusicKit capability records after the activation returned HTTP 409; the requested manual App Services action is pending. [Download the verified R5 IPA](https://bereal493-apple-auth.a-yt.chatgpt.site/?v=9c3738034f63). The R4 links below are historical. User download and physical-device behavior remain unknown.
 
-The adapter replaces capture images with two user-selected camera-roll photos. Current R4 repairs native post-allowance storage for the re-signed app, addressing the reported missing additional-post plus control. R4 is signed, formally independently verified and fully verified over owner-private HTTPS. [Download R4](https://bereal493-apple-auth.a-yt.chatgpt.site/?v=c1759fc9853f). Real-device behavior remains unverified.
+## Current R5 status
 
-## Current delivery status
+Product source `1aaf588a0e30f0802580f22a2745a1e9be9e227a` produced a 140249233-byte IPA, SHA256 `9c3738034f635dbe8dcc958086af3a14e2f5e6870ded0e27dc1f1d3e8c99dcf6`. Signing `8a292141f1530194c1104716598a10f58ac4e3dd` / run `46904175134` succeeded. Formal checks passed 90 Mach-O signatures, five profiles for one device, six executable modes, all three native storage-factory contexts and preserved OAuth URL types. Actual-native comparison passed 57 ranges and all 51634628 text bytes except the six authorized writers. Local full tests: 151/no skips and post-pin focused crypto 33 + signer 24 tests passed. These establish the artifact, not release completion or physical-device behavior.
+
+The final source adds three text-input overlap cases beyond baseline e356's 71/55 UIKit result. Exact-source Intel run `46905825439`/job `143547591667` passed all 74 assertions across 58 unique checks; the independent artifact check also verified the exact check set and multiplicities. The workflow checks out and proves exact source `1aaf588a0e30f0802580f22a2745a1e9be9e227a`; an earlier Simulator launch timeout and externally cancelled queued retry do not count as a passed source gate.
+
+The user reports Apple Music produces no permission prompt, Spotify cannot link and R4 was externally re-signed. MusicKit configuration belongs to the actual installed signing identity; an external re-sign can change that identity. The manual configuration step is Apple Developer → existing `com.ayato.bereal493` → App Services → MusicKit → Save. No fake entitlement, authorization success or borrowed token is used. The Spotify storage repair is a separate fix and does not enable Apple Music. R5 installation, launch, music access, RealMoji registration/sending and posting remain untested.
+
+R5 Site version 15 deployed successfully at `2026-12-02T15:02:55.306453Z`, from Site source `700ddc16f69f24cd6bec8c642fc94a4720bdc634`, in the existing sole-owner project. Complete HTTPS verification passed at `2026-12-02T15:06:08.860786Z`: all 140249233 bytes matched the signed SHA256, the R5 landing filename/hash and attachment headers matched, ranges/416 checks passed, and unauthorized/invalid/forged requests returned 401 before and after the owner download. Final link sending is false in this pre-final snapshot; user receipt remains unknown. Source evidence is retained in `ci-handoff/r5-source-verification.json`; see `HANDOFF_CODEX.md` and `ci-handoff/r5-investigation.json` for the deployment IDs, complete HTTPS evidence and remaining Apple Music limitation. The unrelated stale-source version 14 failure is historical.
+
+The adapter replaces capture images with two user-selected camera-roll photos. R4 repairs native post-allowance storage for the re-signed app, addressing the reported missing additional-post plus control. The prior R4 artifact was signed and fully verified over owner-private HTTPS; its historical page may now serve R5. Real-device behavior remains unverified.
+
+## Previous R4 verified delivery (historical snapshot)
 
 R4 source `0e1f94e1f7bbf5bf05d5fe1f1197d382acdc1a6b` is signed and formal independent verification passed. The IPA is 140244174 bytes, SHA256 `c1759fc9853fcbe724a9041c4101affce99848d21c9302bbd79adba0532cb589`. The existing owner-private Site now serves R4, and complete HTTPS verification matched every byte and the signed hash. [The verified download page](https://bereal493-apple-auth.a-yt.chatgpt.site/?v=c1759fc9853f) is prepared for the final reply; user download and device behavior remain unconfirmed.
 
@@ -36,6 +46,15 @@ The older unsigned package/build is historical. The project has progressed throu
 
 ## Select photos
 
+R5 controls, covered by the passing controlled UIKit harness; physical-device behavior is unverified:
+
+1. Tap the floating control and choose `投稿用：写真2枚` or `RealMoji用：写真1枚`.
+2. For a post, confirm back/front assignment; for RealMoji, confirm the single image.
+3. Use the application's normal shutter in the corresponding native camera. Selection does not submit anything automatically.
+4. Choose `選択を解除` to disarm either selection. Each selection has its own three-minute arming deadline; only a matched RealMoji capture claims its single image.
+
+Historical R4 controls:
+
 1. Open the app and use the floating `写真を選択` control.
 2. Select exactly two images. Confirm the back/front previews and swap them if needed.
 3. Choose `次の撮影に使う`, open BeReal's camera screen and use its normal shutter.
@@ -48,9 +67,11 @@ R3 keeps the control in a dedicated scene overlay and passes touches outside it 
 
 `CameraRollAdapter.m` intercepts public `AVCapturePhotoOutput` capture entry points and checks two delegate classes verified in the exact original: `CameraKitData.PhotoCaptureDelegate` and `Camera.CameraPhotoCaptureProcessor`. Callback ABI is checked at runtime. The actual camera position determines front/back assignment; unsupported paths keep native behavior.
 
-Each capture snapshots the selected pair using the capture settings' unique ID. Replacement data is associated with the real AVCapturePhoto; its concrete `fileDataRepresentation` implementation returns that data only for tagged photos. The original app continues its capture/draft/upload processing. R2 adds inverse EXIF-5 pixel compensation only for the verified front processor, leaving rear-camera and separate CameraKit routes unchanged.
+R5 also matches the exact metadata-verified legacy RealMoji delegate class and `RealMojiCaptureData.SimpleCamera`. Its single-image state is separate from pair capture: a matched capture claims an immutable image, the legacy delegate receives inverse EXIF-5 pixels and SimpleCamera receives upright JPEG. This has not been validated by registering or sending a RealMoji on a device.
 
-Packaging applies the existing exact guarded eight-byte token-storage factory patch, followed by R4's separate exact guarded eight-byte LocalStorage factory patch. Both omit unavailable original access groups so the app uses its own permitted default keychain. The R4 patch requires the exact output of the auth patch and verifies the entire 124-byte native factory; packaging, signing receipts and independent verification require both patches. No Security API interception or foreign keychain grant is used. The original service and other executable bytes remain intact apart from documented packaging changes. See `CAPTURE_CONTRACT.md` and the safe front-orientation/auth-keychain evidence in `ci-handoff/`.
+Each posting capture snapshots the selected pair using the capture settings' unique ID. Replacement data is associated with the real AVCapturePhoto; its concrete `fileDataRepresentation` implementation returns that data only for tagged photos. The original app continues its capture/draft/upload processing. R2 adds inverse EXIF-5 pixel compensation only for the verified front processor, leaving rear-camera and separate CameraKit routes unchanged.
+
+R5 packaging applies three separate guarded eight-byte factory patches in order: authentication-token storage, native LocalStorage post allowance, then music credentials. Each omits an unavailable original access-group argument so the app uses its own permitted default keychain. The music factory patch addresses Spotify credential persistence; it does not configure Apple Music. Packaging, signing receipts and independent verification require all three complete factory contexts and six authorized argument writers. Historical R4 applies only the first two patches. No Security API interception or foreign keychain grant is used. Other native executable bytes remain intact apart from documented packaging changes. See `CAPTURE_CONTRACT.md` and the safe evidence in `ci-handoff/`.
 
 The old `Tweak.m` picker-only prototype remains for provenance and is not the active adapter.
 
@@ -69,4 +90,4 @@ python3 -m unittest discover -s tests -v
 python3 scripts/package_ipa.py original.ipa CameraRollAdapter.dylib BeReal493-CameraRoll-UNSIGNED.ipa
 ```
 
-Source/native checks, actual signing, independent signature/profile checks and complete HTTPS hash verification are distinct stages. R2 passed these stages and its links were handed off. R3 passed signing, independent checks, final-source UIKit CI and complete HTTPS verification, and its link was handed off. Current R4 has 124 passing local Python tests, passing source/native CI, a signed IPA and formal independent signed-file checks. Owner-private HTTPS publication and complete download verification passed; the verified R4 page is prepared for the final reply. Draft appearance, runtime button recovery, orientation, login persistence, upload acceptance, notification/widget behavior and live posting must not be inferred from static or signing checks.
+Source/native checks, actual signing, independent signature/profile checks and complete HTTPS hash verification are distinct stages. R2 passed these stages and its links were handed off. R3 passed signing, independent checks, final-source UIKit CI and complete HTTPS verification, and its link was handed off. The historical R4 milestone has 124 passing local Python tests, passing source/native CI, a signed IPA and formal independent signed-file checks. Owner-private HTTPS publication and complete download verification passed; the verified R4 page is prepared for the final reply. Draft appearance, runtime button recovery, orientation, login persistence, upload acceptance, notification/widget behavior and live posting must not be inferred from static or signing checks.

@@ -1,0 +1,42 @@
+{
+  "purpose": "encrypted_signed_draft_artifact_acquisition_only",
+  "verified_at": "2026-12-02T14:38:27.653894+00:00",
+  "repository": "444yttt/Y3POSClient",
+  "signing_commit": "8a292141f1530194c1104716598a10f58ac4e3dd",
+  "source_commit": "1aaf588a0e30f0802580f22a2745a1e9be9e227a",
+  "run_id": 46904175134,
+  "job_id": 143541676252,
+  "job_conclusion": "success",
+  "signed_artifact_id": 15616598307,
+  "archive_bytes": 140301470,
+  "archive_sha256": "0ddad580142d79bb1a6ce534740f4332fec9b02263cedd02fb537653526d4eb9",
+  "archive_expires_at": "2027-01-01T14:35:56Z",
+  "exact_unique_members": [
+    "BeReal493-signed-delivery.cms"
+  ],
+  "zip_crc": "passed",
+  "cms": {
+    "bytes": 140258488,
+    "sha256": "2aa9d21470e682aaf35f81bc8203796989dd66b27b33597da86f87da225d907f"
+  },
+  "decryption_performed": false,
+  "ci_log_signed_ipa_sha256": "9c3738034f635dbe8dcc958086af3a14e2f5e6870ded0e27dc1f1d3e8c99dcf6",
+  "plaintext_ipa_hash_independently_verified": false,
+  "readiness": {
+    "artifact_id": 15616229514,
+    "archive_bytes": 2101,
+    "archive_sha256": "62764a4198d1e963b224d101c5ddb63027eed04ab888a5b46da84fac871fcca3",
+    "diagnostic_bytes": 15180,
+    "diagnostic_sha256": "22cb3e7b7c9b4d988776586d9546f26612a4d0044f9b0081d981239d4e475f4f",
+    "primary_certificate_sha256": "ffa75cd0e6ab13c541756f2eeb7768a685cae584bc50e653e63396b3c9a7e4d4",
+    "enabled_device_count": 1,
+    "exact_scoped_profiles_verified": 5,
+    "strict_profile_failure_counts": {},
+    "apple_resources_created_or_modified": false
+  },
+  "release_gate": "Final source UIKit74/58 remains pending; this is an encrypted draft, not user delivery.",
+  "device_installation": "not tested",
+  "posting": "not tested",
+  "apple_music_account_runtime": "not tested",
+  "scope": "Acquisition snapshot before decryption; subsequent formal check is r5-signed-delivery-validation.json."
+}

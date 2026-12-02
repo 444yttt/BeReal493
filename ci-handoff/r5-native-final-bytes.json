@@ -1,0 +1,862 @@
+{
+  "schema_version": 2,
+  "status": "passed_independent_actual_signed_r5_native_repair_bytes",
+  "recorded_at_utc": "2026-12-02T14:40:06.614566+00:00",
+  "verifier": {
+    "script_sha256": "161906dd20fa768244509a1b3fa166abf482c81f3fffd7e31fda17ed1ddcd9b9",
+    "adapter_helper_sha256": "9e79a87253cbfd908d414d83cc9e2cf3d88e22e70f9869cc974c4bae2e7e5c73",
+    "product_helpers_executed": false
+  },
+  "input": {
+    "ipa_bytes": 140249233,
+    "ipa_sha256": "9c3738034f635dbe8dcc958086af3a14e2f5e6870ded0e27dc1f1d3e8c99dcf6",
+    "expected_source_revision": "1aaf588a0e30f0802580f22a2745a1e9be9e227a",
+    "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+    "actual_signed_main_sha256": "6d386a8903fba955c7cfdf77f6f637300456ccaa2470ac990da7a79ca6791b80"
+  },
+  "source_contracts": [
+    {
+      "module": "auth_keychain_patch.py",
+      "sha256": "633fc7c95bb2d283822b8485753dd42492720991dcc7260adea6f499c280405f",
+      "declarative_contract_matches_independent_pins": true
+    },
+    {
+      "module": "post_storage_patch.py",
+      "sha256": "941a559affa1926b01ed08d2c5533bdd1d57516c745175d239c6af071a4ded01",
+      "declarative_contract_matches_independent_pins": true
+    },
+    {
+      "module": "music_storage_patch.py",
+      "sha256": "dbcb44a6eec4447688be81c0aa6c18e049e5c9373e93c670507842502747d913",
+      "declarative_contract_matches_independent_pins": true
+    }
+  ],
+  "derived_all_three_pre_injection_main_sha256": "365ae1b88777e4fa800463a63e2cd128b3129b39ef5f98c1b5c02f5e2c04df75",
+  "oauth_url_types_sha256": "ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153",
+  "apple_music_usage_description_nonempty": true,
+  "factory_contexts": [
+    {
+      "label": "auth",
+      "image_offset": "0x26d2754",
+      "signed_file_offset": "0x26d2754",
+      "bytes": 80,
+      "original_sha256": "2123ac2ca5e05ae9fb1cefae62712ffdb82b83c04532c0e9c628be9056c09ebf",
+      "expected_and_actual_signed_sha256": "302b8c20305d7714d967af26ae82227bdffa6be46ca449a225af47d2e75b0d17",
+      "entire_context_verified": true
+    },
+    {
+      "label": "post_storage",
+      "image_offset": "0x8c7f9c",
+      "signed_file_offset": "0x8c7f9c",
+      "bytes": 124,
+      "original_sha256": "d8c6f971527dc78e863cd2c044c9d611c7c3e6407c99b4f5e10702f834544e5e",
+      "expected_and_actual_signed_sha256": "a6d2908e2ae2c38d39d1f62c4b34a322ad733f15e3aa35bb814e7edbc2362c7a",
+      "entire_context_verified": true
+    },
+    {
+      "label": "music_credentials",
+      "image_offset": "0x93c1b4",
+      "signed_file_offset": "0x93c1b4",
+      "bytes": 124,
+      "original_sha256": "8dbd1edcab7204a4f835dfcfe59a11eec2979c202fe74e0be33035273e7a343f",
+      "expected_and_actual_signed_sha256": "ef2ccca7f57b3353b587dafb84a8ccfe8a38c1975851377dceabdea8d3abc8ac",
+      "entire_context_verified": true
+    }
+  ],
+  "argument_writers": [
+    {
+      "image_offset": "0x26d2784",
+      "signed_file_offset": "0x26d2784",
+      "factory": "auth",
+      "argument_register": "x2",
+      "operation": "mov x2, #0",
+      "verified": true
+    },
+    {
+      "image_offset": "0x26d2790",
+      "signed_file_offset": "0x26d2790",
+      "factory": "auth",
+      "argument_register": "x3",
+      "operation": "mov x3, #0",
+      "verified": true
+    },
+    {
+      "image_offset": "0x8c7fcc",
+      "signed_file_offset": "0x8c7fcc",
+      "factory": "post_storage",
+      "argument_register": "x2",
+      "operation": "mov x2, #0",
+      "verified": true
+    },
+    {
+      "image_offset": "0x8c7fd8",
+      "signed_file_offset": "0x8c7fd8",
+      "factory": "post_storage",
+      "argument_register": "x3",
+      "operation": "mov x3, #0",
+      "verified": true
+    },
+    {
+      "image_offset": "0x93c1e4",
+      "signed_file_offset": "0x93c1e4",
+      "factory": "music_credentials",
+      "argument_register": "x2",
+      "operation": "mov x2, #0",
+      "verified": true
+    },
+    {
+      "image_offset": "0x93c1f0",
+      "signed_file_offset": "0x93c1f0",
+      "factory": "music_credentials",
+      "argument_register": "x3",
+      "operation": "mov x3, #0",
+      "verified": true
+    }
+  ],
+  "unchanged_native_ranges": [
+    {
+      "label": "server_quota_response_write",
+      "start_image_offset": "0x1327928",
+      "end_exclusive_image_offset": "0x1327ad8",
+      "signed_file_offset": "0x1327928",
+      "bytes": 432,
+      "original_and_actual_signed_sha256": "7b80c1b38b2c671c28ad94642c039265b260d07cbb9086a82177723ec0d75607",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "quota_wrapper_default_zero_initializer",
+      "start_image_offset": "0x1324de4",
+      "end_exclusive_image_offset": "0x1324f5c",
+      "signed_file_offset": "0x1324de4",
+      "bytes": 376,
+      "original_and_actual_signed_sha256": "b1d1bf02e3b4e5008d08ee3ca8879cfb37055b1032361cd7f4a39354cdaf839a",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "quota_wrapper_generic_default_zero_initializer",
+      "start_image_offset": "0x132a6a4",
+      "end_exclusive_image_offset": "0x132a870",
+      "signed_file_offset": "0x132a6a4",
+      "bytes": 460,
+      "original_and_actual_signed_sha256": "5291d72b814770758b42caf2964ab9dca9958eebf4d131c81f09a851e8285b76",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "quota_repository_protocol_getter",
+      "start_image_offset": "0x1329c74",
+      "end_exclusive_image_offset": "0x1329d44",
+      "signed_file_offset": "0x1329c74",
+      "bytes": 208,
+      "original_and_actual_signed_sha256": "6ae7f755ebdb696556b5e8f8eaae1d6cbab78892551735f0a081051fcbb3f2ce",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "quota_repository_direct_getter",
+      "start_image_offset": "0x1324b5c",
+      "end_exclusive_image_offset": "0x1324c40",
+      "signed_file_offset": "0x1324b5c",
+      "bytes": 228,
+      "original_and_actual_signed_sha256": "eb1e347c744b43f10dbb43032c2ed0fd7e9da13d497a981586fa19ff930e34f6",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "keychain_storage_getter_with_default_fallback",
+      "start_image_offset": "0x8c8248",
+      "end_exclusive_image_offset": "0x8c84d0",
+      "signed_file_offset": "0x8c8248",
+      "bytes": 648,
+      "original_and_actual_signed_sha256": "4c586b809638b3bc0c9a944244eace4aba42f8d06497aeee8bd27f408860b751",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "keychain_storage_setter",
+      "start_image_offset": "0x8c84d0",
+      "end_exclusive_image_offset": "0x8c87c8",
+      "signed_file_offset": "0x8c84d0",
+      "bytes": 760,
+      "original_and_actual_signed_sha256": "cf06e25d81f3badc9abe88d170ccd7cde1e09248c9921bb46e60e032fe8fd97b",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "keychain_read",
+      "start_image_offset": "0x8d0178",
+      "end_exclusive_image_offset": "0x8d0508",
+      "signed_file_offset": "0x8d0178",
+      "bytes": 912,
+      "original_and_actual_signed_sha256": "d446d2f31908fee033b9ccbdbcd98cfaa8738cda437f11555c88bd10d20b1850",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "keychain_query_builder",
+      "start_image_offset": "0x8d0508",
+      "end_exclusive_image_offset": "0x8d0d1c",
+      "signed_file_offset": "0x8d0508",
+      "bytes": 2068,
+      "original_and_actual_signed_sha256": "af2d228f83398bd5d374cd1787192c70da209681df0d3c4f2c0bfd81d02707e0",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "remaining_posts_protocol_adapter",
+      "start_image_offset": "0x11101c4",
+      "end_exclusive_image_offset": "0x11101dc",
+      "signed_file_offset": "0x11101c4",
+      "bytes": 24,
+      "original_and_actual_signed_sha256": "b3614ee8868492522a31ae7afe015bf3567d217d41c49b4c50abfbb0c74b30e3",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "remaining_posts_calculator",
+      "start_image_offset": "0x11101dc",
+      "end_exclusive_image_offset": "0x1111240",
+      "signed_file_offset": "0x11101dc",
+      "bytes": 4196,
+      "original_and_actual_signed_sha256": "7d6f7c2f0257be4e3e30da7268005d418a96d82925114468c61d708aa561e773",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "native_can_post_async_entry",
+      "start_image_offset": "0x28b730",
+      "end_exclusive_image_offset": "0x28b82c",
+      "signed_file_offset": "0x28b730",
+      "bytes": 252,
+      "original_and_actual_signed_sha256": "07b1de5035ceba1249cd1be602da9080a941a62497ca2c1db00b25297c099d2b",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "native_can_post_quota_continuation",
+      "start_image_offset": "0x28b9c0",
+      "end_exclusive_image_offset": "0x28cbb0",
+      "signed_file_offset": "0x28b9c0",
+      "bytes": 4592,
+      "original_and_actual_signed_sha256": "23222151a2578938e6e08c20d4a45902684bd387aa81c5fc71dd4730b2286cdc",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; quota-path verification"
+    },
+    {
+      "label": "posts_repository_protocol_conformance",
+      "start_image_offset": "0x331ae20",
+      "end_exclusive_image_offset": "0x331ae30",
+      "signed_file_offset": "0x331ae20",
+      "bytes": 16,
+      "original_and_actual_signed_sha256": "0e4a7403a069bddd74135c6f5619bcf3537e60784106c0cd17733e3cf212d887",
+      "unchanged": true,
+      "boundary_basis": "Swift protocol conformance descriptor: four 32-bit fields; quota-path verification"
+    },
+    {
+      "label": "posts_repository_quota_getter_witness",
+      "start_image_offset": "0x3e17bf8",
+      "end_exclusive_image_offset": "0x3e17c08",
+      "signed_file_offset": "0x3e17bf8",
+      "bytes": 16,
+      "original_and_actual_signed_sha256": "7e5634ebe18531ad33429ab587ead6eaed49d40e5d79372b04f50097e9a11fb8",
+      "unchanged": true,
+      "boundary_basis": "Conformance pointer plus first method pointer; quota-path verification"
+    },
+    {
+      "label": "remaining_posts_service_protocol_conformance",
+      "start_image_offset": "0x3308880",
+      "end_exclusive_image_offset": "0x3308890",
+      "signed_file_offset": "0x3308880",
+      "bytes": 16,
+      "original_and_actual_signed_sha256": "8a20cc3e88f8ecd1cfbb6f8544a8b24ad6cc3ced4c29477492aadbc800650cc9",
+      "unchanged": true,
+      "boundary_basis": "Swift protocol conformance descriptor: four 32-bit fields; quota-path verification"
+    },
+    {
+      "label": "remaining_posts_service_calculator_witness",
+      "start_image_offset": "0x3e08588",
+      "end_exclusive_image_offset": "0x3e08598",
+      "signed_file_offset": "0x3e08588",
+      "bytes": 16,
+      "original_and_actual_signed_sha256": "609326b4c7bbe808a4b9831ccd08f321187028dc7342e363a5e0b0ccc296004d",
+      "unchanged": true,
+      "boundary_basis": "Conformance pointer plus first method pointer; quota-path verification"
+    },
+    {
+      "label": "native_can_post_property_getter",
+      "start_image_offset": "0x1a53ddc",
+      "end_exclusive_image_offset": "0x1a53e78",
+      "signed_file_offset": "0x1a53ddc",
+      "bytes": 156,
+      "original_and_actual_signed_sha256": "72422e898e5fb980822a942831853d132db30378851aa93b5d92ce8d504d901b",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_can_post_property_setter",
+      "start_image_offset": "0x1a53f5c",
+      "end_exclusive_image_offset": "0x1a540a0",
+      "signed_file_offset": "0x1a53f5c",
+      "bytes": 324,
+      "original_and_actual_signed_sha256": "07b2b17fd2f91f033155c71af84b10b6779f4d8ad1223e3db552d77ccdd9321c",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_model_to_extra_card_state",
+      "start_image_offset": "0x1a5e710",
+      "end_exclusive_image_offset": "0x1a5e7d0",
+      "signed_file_offset": "0x1a5e710",
+      "bytes": 192,
+      "original_and_actual_signed_sha256": "a70e9ee8bf241684e848afb6bbb7889a2ce38c06b3ad3222b83a20c3a769968c",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_extra_card_button_body",
+      "start_image_offset": "0x1542eb4",
+      "end_exclusive_image_offset": "0x1543094",
+      "signed_file_offset": "0x1542eb4",
+      "bytes": 480,
+      "original_and_actual_signed_sha256": "fa18c95820abfb03e243d6d4e8ed3177e1426314dad8c1bd32ca9ec6ef06c171",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_extra_card_plus_glyph_label",
+      "start_image_offset": "0x1543154",
+      "end_exclusive_image_offset": "0x15434d0",
+      "signed_file_offset": "0x1543154",
+      "bytes": 892,
+      "original_and_actual_signed_sha256": "063fa0169bba589f605a7eb3555eee27d444c7ea178247a315a7a5f0b0bff6a3",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_extra_card_is_enabled_keypath_getter",
+      "start_image_offset": "0x1543a9c",
+      "end_exclusive_image_offset": "0x1543ac8",
+      "signed_file_offset": "0x1543a9c",
+      "bytes": 44,
+      "original_and_actual_signed_sha256": "d5f164b1cc95eb9379fe59dc8dc610a8a5019ee1a501b7777eae6532845d4088",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_extra_card_is_enabled_keypath_setter",
+      "start_image_offset": "0x1543ac8",
+      "end_exclusive_image_offset": "0x1543aec",
+      "signed_file_offset": "0x1543ac8",
+      "bytes": 36,
+      "original_and_actual_signed_sha256": "60200474fd6d57d2a615c48d55478627aa29408149123c3d5d0edbfd4f55153d",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_extra_card_is_enabled_transform",
+      "start_image_offset": "0x768c9c",
+      "end_exclusive_image_offset": "0x768cb4",
+      "signed_file_offset": "0x768c9c",
+      "bytes": 24,
+      "original_and_actual_signed_sha256": "4910cb819800c2dcf3699e83d22530523cde139eb5d69069ebe3cf5d335bdf84",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_no_bonus_local_post_predicate",
+      "start_image_offset": "0x1a54304",
+      "end_exclusive_image_offset": "0x1a544a8",
+      "signed_file_offset": "0x1a54304",
+      "bytes": 420,
+      "original_and_actual_signed_sha256": "12c2f37f06b99c06ebd2ca4cac1caa85b3fa943a9d8330a43ba9f80c86aec2a5",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; ui-gate-evidence.json"
+    },
+    {
+      "label": "native_extra_card_append_gate",
+      "start_image_offset": "0x1a5b618",
+      "end_exclusive_image_offset": "0x1a5b6e4",
+      "signed_file_offset": "0x1a5b618",
+      "bytes": 204,
+      "original_and_actual_signed_sha256": "938a0ecd31d44981a3c47538b1efd30de91046fabf54d07026c52a51a5469297",
+      "unchanged": true,
+      "boundary_basis": "Exact branch range already recorded in ui-gate-evidence.json"
+    },
+    {
+      "label": "can_post_model_field_records",
+      "start_image_offset": "0x393dc68",
+      "end_exclusive_image_offset": "0x393dc9c",
+      "signed_file_offset": "0x393dc68",
+      "bytes": 52,
+      "original_and_actual_signed_sha256": "4280dd2500fbf1ac7e72d5aed805c8f0baf2babd9a48d457ab67a558391da053",
+      "unchanged": true,
+      "boundary_basis": "Swift FieldDescriptor size/record count from exact original"
+    },
+    {
+      "label": "can_post_model_case_yes",
+      "start_image_offset": "0x38959bb",
+      "end_exclusive_image_offset": "0x38959bf",
+      "signed_file_offset": "0x38959bb",
+      "bytes": 4,
+      "original_and_actual_signed_sha256": "357c2320b43a6c0482a5da2f108e4de667fbf36fcb00d4a8a8c1e7b47f914dd7",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "can_post_model_case_no",
+      "start_image_offset": "0x38959bf",
+      "end_exclusive_image_offset": "0x38959c2",
+      "signed_file_offset": "0x38959bf",
+      "bytes": 3,
+      "original_and_actual_signed_sha256": "db907db790b1cdbb7c068ba83647f6599a0a182d649bb878905964a650e4f5cd",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "can_post_model_case_memoriesOnly",
+      "start_image_offset": "0x38959c2",
+      "end_exclusive_image_offset": "0x38959cf",
+      "signed_file_offset": "0x38959c2",
+      "bytes": 13,
+      "original_and_actual_signed_sha256": "211926344984544e642db091db6b237657b1c9e170d6e3c635aae36b7494aa3c",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "extra_card_state_field_records",
+      "start_image_offset": "0x394e408",
+      "end_exclusive_image_offset": "0x394e448",
+      "signed_file_offset": "0x394e408",
+      "bytes": 64,
+      "original_and_actual_signed_sha256": "aeafd167162348972451bfba46c4344e367d38672cfb316207475c6ec38b9240",
+      "unchanged": true,
+      "boundary_basis": "Swift FieldDescriptor size/record count from exact original"
+    },
+    {
+      "label": "extra_card_state_case_canPost",
+      "start_image_offset": "0x38a4496",
+      "end_exclusive_image_offset": "0x38a449e",
+      "signed_file_offset": "0x38a4496",
+      "bytes": 8,
+      "original_and_actual_signed_sha256": "fc5634b4981134c4d9107329074034cccae4ea427452955ef42ecc55474c15b9",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "extra_card_state_case_noMore",
+      "start_image_offset": "0x38a449e",
+      "end_exclusive_image_offset": "0x38a44a5",
+      "signed_file_offset": "0x38a449e",
+      "bytes": 7,
+      "original_and_actual_signed_sha256": "a681ceb0df655302080c530a45cb1244f1e170e73aa172022029229a44d974f1",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "extra_card_state_case_late",
+      "start_image_offset": "0x38a44a5",
+      "end_exclusive_image_offset": "0x38a44aa",
+      "signed_file_offset": "0x38a44a5",
+      "bytes": 5,
+      "original_and_actual_signed_sha256": "9a3e85ee1f0671971d67ad81699ca2a5253b0472451cb8877c21c40ec419843b",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "extra_card_state_case_memoriesOnly",
+      "start_image_offset": "0x38a44aa",
+      "end_exclusive_image_offset": "0x38a44b7",
+      "signed_file_offset": "0x38a44aa",
+      "bytes": 13,
+      "original_and_actual_signed_sha256": "211926344984544e642db091db6b237657b1c9e170d6e3c635aae36b7494aa3c",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "icon_field_records",
+      "start_image_offset": "0x3924c48",
+      "end_exclusive_image_offset": "0x3925750",
+      "signed_file_offset": "0x3924c48",
+      "bytes": 2824,
+      "original_and_actual_signed_sha256": "3dedf376a03f54091883e585b63fbb2c03319e88259596672739eceafe9f17f4",
+      "unchanged": true,
+      "boundary_basis": "Swift FieldDescriptor size/record count from exact original"
+    },
+    {
+      "label": "icon_case_checkmarkCircleFill",
+      "start_image_offset": "0x3884610",
+      "end_exclusive_image_offset": "0x3884624",
+      "signed_file_offset": "0x3884610",
+      "bytes": 20,
+      "original_and_actual_signed_sha256": "af37143fe7b766cb50f4a467e06cae951f70a70c7b40209ba04613bf3639a5a5",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "icon_case_lockFill",
+      "start_image_offset": "0x3884a4b",
+      "end_exclusive_image_offset": "0x3884a54",
+      "signed_file_offset": "0x3884a4b",
+      "bytes": 9,
+      "original_and_actual_signed_sha256": "eb3e4f3a98bba21ae114f58abec50e52633a3848b13320247f86f567e53aebc3",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "icon_case_plus",
+      "start_image_offset": "0x3884e55",
+      "end_exclusive_image_offset": "0x3884e5a",
+      "signed_file_offset": "0x3884e55",
+      "bytes": 5,
+      "original_and_actual_signed_sha256": "f2bcdd47b2b95fa641009276ad513d084459122952b4a83828e25bde9c811976",
+      "unchanged": true,
+      "boundary_basis": "Direct relative field name pointer; NUL-terminated exact enum case name"
+    },
+    {
+      "label": "apple_music_connection_auth_and_subscription_chain",
+      "start_image_offset": "0x8de170",
+      "end_exclusive_image_offset": "0x8dea64",
+      "signed_file_offset": "0x8de170",
+      "bytes": 2292,
+      "original_and_actual_signed_sha256": "465fba0ab39e76c93176bc9529c50909472df7ae00989e20bd5acf086a73b564",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "apple_music_authenticator_initializer",
+      "start_image_offset": "0x8df02c",
+      "end_exclusive_image_offset": "0x8df2c8",
+      "signed_file_offset": "0x8df02c",
+      "bytes": 668,
+      "original_and_actual_signed_sha256": "6edd5c367a1e99efa5caa4f6e8f2da242f91313b150341b00037b2730b16c8ba",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "apple_music_client_standard_defaults_constructor",
+      "start_image_offset": "0x8df2cc",
+      "end_exclusive_image_offset": "0x8df418",
+      "signed_file_offset": "0x8df2cc",
+      "bytes": 332,
+      "original_and_actual_signed_sha256": "4d32cc61c9d5e83ffa9f5c710f27c2310426661f072b1b9e798832d15a36ac5e",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "apple_music_default_catalog_url_request",
+      "start_image_offset": "0x8e1250",
+      "end_exclusive_image_offset": "0x8e1740",
+      "signed_file_offset": "0x8e1250",
+      "bytes": 1264,
+      "original_and_actual_signed_sha256": "4181bb924b4549126975a36f247cfb0eb55cfbaeef35b73eb215932cf66d9683",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "apple_music_default_data_response",
+      "start_image_offset": "0x8e0a50",
+      "end_exclusive_image_offset": "0x8e0b58",
+      "signed_file_offset": "0x8e0a50",
+      "bytes": 264,
+      "original_and_actual_signed_sha256": "7310cfab721bdbddf3f83ac95f26207bd4b7e15a51114bf87cd8ae175c7c9d0e",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "apple_music_catalog_search_request",
+      "start_image_offset": "0x931c84",
+      "end_exclusive_image_offset": "0x9320ac",
+      "signed_file_offset": "0x931c84",
+      "bytes": 1064,
+      "original_and_actual_signed_sha256": "bf1a2f69fcbd94a428692971444b0c1179fcd53f6d7691051da537f54afc36af",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "apple_music_catalog_search_response",
+      "start_image_offset": "0x932bf8",
+      "end_exclusive_image_offset": "0x932c84",
+      "signed_file_offset": "0x932bf8",
+      "bytes": 140,
+      "original_and_actual_signed_sha256": "0436a8640769dfa5e125c8a9276f4da5e7e2bdc758c4f30768b67137626ea4bc",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "spotify_native_client_manager",
+      "start_image_offset": "0x8fc88c",
+      "end_exclusive_image_offset": "0x8fccec",
+      "signed_file_offset": "0x8fc88c",
+      "bytes": 1120,
+      "original_and_actual_signed_sha256": "e417c30112e57b407b6b4b83bf890115a44b2430b94d8793a2507bcf7c7d5744",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "spotify_native_oauth_session_factory_primary",
+      "start_image_offset": "0x8f1f34",
+      "end_exclusive_image_offset": "0x8f2198",
+      "signed_file_offset": "0x8f1f34",
+      "bytes": 612,
+      "original_and_actual_signed_sha256": "5479722fba8ee07be2c0342fe4dd599bfd8f43832d02b7921840bf3ff5a567e8",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "spotify_native_oauth_session_factory_secondary",
+      "start_image_offset": "0x8f22c8",
+      "end_exclusive_image_offset": "0x8f2474",
+      "signed_file_offset": "0x8f22c8",
+      "bytes": 428,
+      "original_and_actual_signed_sha256": "f5e7f6063c7f7a6b1871a9620e8ef745afbd42f5376a40645021bc8b19ccc362",
+      "unchanged": true,
+      "boundary_basis": "Original LC_FUNCTION_STARTS; exact-original music flow/authorization evidence"
+    },
+    {
+      "label": "apple_music_standard_defaults_bool_key",
+      "start_image_offset": "0x347a400",
+      "end_exclusive_image_offset": "0x347a429",
+      "signed_file_offset": "0x347a400",
+      "bytes": 41,
+      "original_and_actual_signed_sha256": "f93a414a98f6a51f9c3459f5e7c6e6fc249f52f02efde3f4877bf365d6bdce5a",
+      "unchanged": true,
+      "boundary_basis": "Exact-original verified NUL-terminated native literal"
+    },
+    {
+      "label": "spotify_native_storage_key",
+      "start_image_offset": "0x347aed0",
+      "end_exclusive_image_offset": "0x347aeee",
+      "signed_file_offset": "0x347aed0",
+      "bytes": 30,
+      "original_and_actual_signed_sha256": "1361fdde5b2604c136d675fed154d1c5b7de96b965e58c0abe4d964f282c664e",
+      "unchanged": true,
+      "boundary_basis": "Exact-original verified NUL-terminated native literal"
+    },
+    {
+      "label": "spotify_native_keychain_service",
+      "start_image_offset": "0x347ba50",
+      "end_exclusive_image_offset": "0x347ba63",
+      "signed_file_offset": "0x347ba50",
+      "bytes": 19,
+      "original_and_actual_signed_sha256": "20b99cf29eef6cf9e27f2325ae275389deba22457b7735f5dcbfe1aba59e28cf",
+      "unchanged": true,
+      "boundary_basis": "Exact-original verified NUL-terminated native literal"
+    },
+    {
+      "label": "appleMusicAccessNotGranted_field_record",
+      "start_image_offset": "0x3918c80",
+      "end_exclusive_image_offset": "0x3918c8c",
+      "signed_file_offset": "0x3918c80",
+      "bytes": 12,
+      "original_and_actual_signed_sha256": "a790cb777b36c3cc5967cd87825a1654367770fc89a80b329d2635ab758b7102",
+      "unchanged": true,
+      "boundary_basis": "Exact Swift FieldRecord and relative native enum name"
+    },
+    {
+      "label": "appleMusicAccessNotGranted_name",
+      "start_image_offset": "0x387ac70",
+      "end_exclusive_image_offset": "0x387ac8b",
+      "signed_file_offset": "0x387ac70",
+      "bytes": 27,
+      "original_and_actual_signed_sha256": "9e8d76919f53018bdcd36c3d6e7f35ff29d0624699bce45ac5c837e2107972bd",
+      "unchanged": true,
+      "boundary_basis": "Exact-original NUL-terminated native error name"
+    },
+    {
+      "label": "appleMusicSubsciptionNotActive_field_record",
+      "start_image_offset": "0x3918c8c",
+      "end_exclusive_image_offset": "0x3918c98",
+      "signed_file_offset": "0x3918c8c",
+      "bytes": 12,
+      "original_and_actual_signed_sha256": "3499ee9fb18ffd44defb3d47b908cc785bb81f7e46756b243cb92301fbdbcefb",
+      "unchanged": true,
+      "boundary_basis": "Exact Swift FieldRecord and relative native enum name"
+    },
+    {
+      "label": "appleMusicSubsciptionNotActive_name",
+      "start_image_offset": "0x387ac90",
+      "end_exclusive_image_offset": "0x387acaf",
+      "signed_file_offset": "0x387ac90",
+      "bytes": 31,
+      "original_and_actual_signed_sha256": "321d2a61995b64a15be02f28e78ea8cd034238e72fce0d33218bf50358cf0227",
+      "unchanged": true,
+      "boundary_basis": "Exact-original NUL-terminated native error name"
+    }
+  ],
+  "unchanged_native_range_count": 57,
+  "whole_native_text": {
+    "start_image_offset": "0x8000",
+    "signed_file_offset": "0x8000",
+    "bytes": 51634628,
+    "exact_expected_patched_sha256": "c550c2d2911686a843cc1d586f6cc3b84615a0d3a11b1c8f9b6ba81f6bb142f0",
+    "allowed_instruction_spans": 6,
+    "allowed_instruction_span_bytes": 24,
+    "actual_changed_bytes": 21,
+    "all_other_text_bytes_unchanged": true
+  },
+  "actual_adapter": {
+    "bytes": 175424,
+    "sha256": "76efe8c152efab318dac628dcef6fe66b494179ad96c8ae5c8d8f843072403bd",
+    "format": "thin ARM64 MH_DYLIB",
+    "compiled_class_names": [
+      "BRReplacement",
+      "BRAssignmentController",
+      "BRPhotoOverlayWindow",
+      "BRPhotoOverlayController",
+      "BRCameraRollUI",
+      "BRSelectedPair",
+      "BRPairState",
+      "BRSelectedRealMoji",
+      "BRRealMojiState"
+    ],
+    "exact_realmoji_class_identities": [
+      "_TtC6BeRealP33_84DFB0679E5C00DEFAFF3F8011C1ABAB20PhotoCaptureDelegate",
+      "_TtC19RealMojiCaptureData12SimpleCamera",
+      "RealMojiCaptureData.SimpleCamera"
+    ],
+    "defined_r5_methods": [
+      {
+        "class": "BRCameraRollUI",
+        "selector": "openRealMoji",
+        "image_offset": "0x7d40"
+      },
+      {
+        "class": "BRCameraRollUI",
+        "selector": "buttonOverlapsTextEntry",
+        "image_offset": "0x6630"
+      },
+      {
+        "class": "BRRealMojiState",
+        "selector": "claimAt:",
+        "image_offset": "0xafac"
+      },
+      {
+        "class": "BRRealMojiState",
+        "selector": "currentAt:",
+        "image_offset": "0xaecc"
+      },
+      {
+        "class": "BRRealMojiState",
+        "selector": "clearIfCurrent:",
+        "image_offset": "0xb030"
+      },
+      {
+        "class": "BRSelectedRealMoji",
+        "selector": "initWithData:expires:",
+        "image_offset": "0xad60"
+      }
+    ],
+    "japanese_menu_and_status_labels": [
+      {
+        "text": "\u6295\u7a3f\u7528\uff1a\u5199\u771f2\u679a",
+        "encoding": "utf-16-le"
+      },
+      {
+        "text": "RealMoji\u7528\uff1a\u5199\u771f1\u679a",
+        "encoding": "utf-16-le"
+      },
+      {
+        "text": "\u9078\u629e\u3092\u89e3\u9664",
+        "encoding": "utf-16-le"
+      },
+      {
+        "text": "RealMoji\u7528\u306e\u5199\u771f",
+        "encoding": "utf-16-le"
+      },
+      {
+        "text": "\u6b21\u306eRealMoji\u64ae\u5f71\u306b\u4f7f\u3046",
+        "encoding": "utf-16-le"
+      },
+      {
+        "text": "RealMoji\u6e96\u5099\u5b8c\u4e86\u30fb\u64ae\u5f71\u3078",
+        "encoding": "utf-16-le"
+      },
+      {
+        "text": "RealMoji\u306e\u5199\u771f\u3092\u53cd\u6620\u6e08\u307f",
+        "encoding": "utf-16-le"
+      },
+      {
+        "text": "\u8aad\u307f\u8fbc\u307f\u4e2d\u30fb\u30bf\u30c3\u30d7\u3067\u4e2d\u6b62",
+        "encoding": "utf-16-le"
+      }
+    ],
+    "search_overlap": {
+      "classes": [
+        "UITextField",
+        "UITextView",
+        "UISearchBar"
+      ],
+      "selectors": [
+        "convertRect:toView:",
+        "convertRect:toWindow:",
+        "convertRect:fromView:",
+        "clipsToBounds",
+        "superview",
+        "subviews",
+        "isKindOfClass:"
+      ],
+      "method_image_offset": "0x6630",
+      "geometry_calls": [
+        {
+          "symbol": "_CGRectIntersectsRect",
+          "image_offset": "0x68a0"
+        },
+        {
+          "symbol": "_CGRectIntersection",
+          "image_offset": "0x6914"
+        }
+      ]
+    },
+    "front_transform_compiled_evidence": {
+      "capture_hook_symbol": "___BRInstallCaptureHook_block_invoke",
+      "capture_hook_image_offset": "0x9484",
+      "transform_symbol": "_BRFrontProcessorData",
+      "transform_image_offset": "0x9e2c",
+      "capture_to_transform_call_offsets": [
+        "0x9850",
+        "0x9ac4"
+      ],
+      "transform_function_bytes": 428,
+      "transform_function_sha256": "d956ba55ddc171eb5b79858e8de1d73e10e9c1b693aaa51e6d57e7a90ec16a4d",
+      "ordered_graphics_calls": [
+        {
+          "symbol": "_CGBitmapContextCreate",
+          "call_image_offset": "0x9ed8",
+          "stub_image_offset": "0xb0e8"
+        },
+        {
+          "symbol": "_CGContextConcatCTM",
+          "call_image_offset": "0x9f38",
+          "stub_image_offset": "0xb118"
+        },
+        {
+          "symbol": "_CGContextDrawImage",
+          "call_image_offset": "0x9f54",
+          "stub_image_offset": "0xb124"
+        },
+        {
+          "symbol": "_CGBitmapContextCreateImage",
+          "call_image_offset": "0x9f5c",
+          "stub_image_offset": "0xb0f4"
+        }
+      ],
+      "jpeg_helper_reached": true,
+      "physical_image_orientation_tested": false
+    },
+    "static_compiled_presence_only": true,
+    "limitations": [
+      "Caller must separately verify signature and source provenance.",
+      "Compiled presence and direct-call evidence do not prove physical camera orientation, device UI, or posting."
+    ]
+  },
+  "limits": [
+    "Read-only static final-byte verification; signatures/profiles require the separate formal verifier.",
+    "The source revision is an explicit caller-supplied CI pin; source-to-signed-artifact linkage requires the separate CI/formal evidence.",
+    "No device, account state, available server quota, installation, or live posting was tested.",
+    "Apple Music App Service registration and the installed external re-signature remain separate unverified runtime/configuration boundaries.",
+    "The secondary music keychain patch repairs verified Spotify credential storage; it does not establish Apple Music restoration.",
+    "Compiled capture and EXIF helper presence does not establish real-device RealMoji capture, orientation, sending or UI behavior."
+  ]
+}

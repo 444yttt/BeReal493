@@ -1,0 +1,307 @@
+{
+  "nonce": "fb5639451bfee0de1dad78e57ab301c7",
+  "passed": true,
+  "suite": "bereal493-real-uikit-lifecycle-v1",
+  "checks": [
+    {
+      "name": "host_nonce_present",
+      "passed": true
+    },
+    {
+      "name": "realmoji_exact_delegate_class_gate",
+      "passed": true
+    },
+    {
+      "name": "realmoji_rejects_unrelated_delegate",
+      "passed": true
+    },
+    {
+      "name": "realmoji_legacy_orientation_scope",
+      "passed": true
+    },
+    {
+      "name": "realmoji_photo_getter_hook_installs",
+      "passed": true
+    },
+    {
+      "name": "realmoji_photo_getter_repeat_data",
+      "passed": true
+    },
+    {
+      "name": "realmoji_old_getter_preserves_new_selection",
+      "passed": true
+    },
+    {
+      "name": "unrelated_photo_getter_uses_original",
+      "passed": true
+    },
+    {
+      "name": "realmoji_claimed_pending_survives_arm_deadline",
+      "passed": true
+    },
+    {
+      "name": "visible_non_key_overlay",
+      "passed": true
+    },
+    {
+      "name": "inside_button_hit",
+      "passed": true
+    },
+    {
+      "name": "outside_button_passthrough",
+      "passed": true
+    },
+    {
+      "name": "owned_menu_content_hit",
+      "passed": true
+    },
+    {
+      "name": "text_entry_overlap_hides_overlay_preserves_selection",
+      "passed": true
+    },
+    {
+      "name": "text_entry_removal_restores_overlay",
+      "passed": true
+    },
+    {
+      "name": "text_entry_hidden_and_clipped_ignored",
+      "passed": true
+    },
+    {
+      "name": "app_subview_cannot_cover_overlay",
+      "passed": true
+    },
+    {
+      "name": "same_window_relayout",
+      "passed": true
+    },
+    {
+      "name": "safe_area_relayout",
+      "passed": true
+    },
+    {
+      "name": "root_controller_replacement",
+      "passed": true
+    },
+    {
+      "name": "key_window_switch",
+      "passed": true
+    },
+    {
+      "name": "single_visible_overlay",
+      "passed": true
+    },
+    {
+      "name": "detached_presenter_recovers",
+      "passed": true
+    },
+    {
+      "name": "nil_presenter_recovers",
+      "passed": true
+    },
+    {
+      "name": "owned_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "busy_key_window_switch_recovers",
+      "passed": true
+    },
+    {
+      "name": "unowned_modal_does_not_remove_button",
+      "passed": true
+    },
+    {
+      "name": "owned_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "picker_cancel_recovers",
+      "passed": true
+    },
+    {
+      "name": "owned_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "loading_cancel_resets_busy",
+      "passed": true
+    },
+    {
+      "name": "loading_cancel_ignores_late_results",
+      "passed": true
+    },
+    {
+      "name": "owned_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "loading_failure_recovers",
+      "passed": true
+    },
+    {
+      "name": "owned_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "loading_timeout_recovers",
+      "passed": true
+    },
+    {
+      "name": "owned_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "owned_assignment_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "assignment_has_no_loading_deadline",
+      "passed": true
+    },
+    {
+      "name": "assignment_cancel_recovers",
+      "passed": true
+    },
+    {
+      "name": "assignment_cancel_does_not_arm_pair",
+      "passed": true
+    },
+    {
+      "name": "owned_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "owned_assignment_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "assignment_has_no_loading_deadline",
+      "passed": true
+    },
+    {
+      "name": "assignment_use_recovers",
+      "passed": true
+    },
+    {
+      "name": "assignment_use_arms_pair",
+      "passed": true
+    },
+    {
+      "name": "selection_menu_three_modes",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_single_selection",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_cancel_arms_neither",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_single_selection",
+      "passed": true
+    },
+    {
+      "name": "realmoji_loading_primary_action_is_cancel",
+      "passed": true
+    },
+    {
+      "name": "realmoji_loading_cancel_resets_generation",
+      "passed": true
+    },
+    {
+      "name": "post_pair_picker_after_realmoji_cancel",
+      "passed": true
+    },
+    {
+      "name": "realmoji_late_load_cannot_arm_pair",
+      "passed": true
+    },
+    {
+      "name": "realmoji_late_load_cancel_arms_neither",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_single_selection",
+      "passed": true
+    },
+    {
+      "name": "realmoji_preview_one_image",
+      "passed": true
+    },
+    {
+      "name": "realmoji_preview_dismiss_recovers",
+      "passed": true
+    },
+    {
+      "name": "realmoji_preview_cancel_arms_neither",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_hides_overlay",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_single_selection",
+      "passed": true
+    },
+    {
+      "name": "realmoji_preview_one_image",
+      "passed": true
+    },
+    {
+      "name": "realmoji_preview_dismiss_recovers",
+      "passed": true
+    },
+    {
+      "name": "realmoji_preview_use_arms_single_only",
+      "passed": true
+    },
+    {
+      "name": "clear_selection_clears_both_modes",
+      "passed": true
+    },
+    {
+      "name": "pair_loading_cancel_restores_menu",
+      "passed": true
+    },
+    {
+      "name": "realmoji_picker_after_pair_cancel",
+      "passed": true
+    },
+    {
+      "name": "pair_late_load_cannot_arm_realmoji",
+      "passed": true
+    },
+    {
+      "name": "pair_to_realmoji_cancel_arms_neither",
+      "passed": true
+    },
+    {
+      "name": "real_background_observed",
+      "passed": true
+    },
+    {
+      "name": "real_resume_recovers",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Synthetic UIKit app; no BeReal navigation, real camera, or HID-tap injection tested.",
+    "Hit testing is real UIKit; cross-scene disconnect/reconnect is not simulated."
+  ]
+}

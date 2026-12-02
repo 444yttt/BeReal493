@@ -1,0 +1,65 @@
+{
+  "status": "passed_independent_static_r5_final_byte_verifier_review",
+  "reviewed_at": "2026-12-02T14:40:43.318190+00:00",
+  "files": [
+    {
+      "name": "verify_signed_r5.py",
+      "bytes": 20597,
+      "sha256": "161906dd20fa768244509a1b3fa166abf482c81f3fffd7e31fda17ed1ddcd9b9"
+    },
+    {
+      "name": "adapter_r5_markers.py",
+      "bytes": 14660,
+      "sha256": "9e79a87253cbfd908d414d83cc9e2cf3d88e22e70f9869cc974c4bae2e7e5c73"
+    }
+  ],
+  "findings": [],
+  "checks": {
+    "three_full_factory_hashes_and_six_writers_bound_independently": true,
+    "whole_original_text_matches_only_six_instruction_spans": true,
+    "independent_segment_parse_and_text_digest": "c550c2d2911686a843cc1d586f6cc3b84615a0d3a11b1c8f9b6ba81f6bb142f0",
+    "24_instruction_span_bytes_21_changed_bytes_confirmed": true,
+    "AST_declarative_source_read_without_executing_product_helpers": true,
+    "current_original_three_source_contracts_match": true,
+    "historical_quota_UI_and_separate_music_ranges_preserved": true,
+    "OAuth_and_music_usage_bound": true,
+    "AppleMusic_restoration_and_runtime_not_claimed": true,
+    "adapter_thin_ARM64_metadata_bounds_and_raw_branch_decoder_reviewed": true,
+    "R4_inlined_orientation_call_evidence_passed": true,
+    "e356_two_noninlined_capture_to_transform_links_proven": true,
+    "R4_full_adapter_rejected_missing_RealMoji_class": true,
+    "e356_full_adapter_rejected_missing_search_overlap_selector": true,
+    "in_memory_missing_draw_call_rejected": true,
+    "in_memory_missing_all_capture_transform_links_rejected": true,
+    "R4_whole_native_verifier_rejected_bad_original_URL_contract": true,
+    "R4_isolated_native_music_writer_guard_rejects_old_writer": true,
+    "python_compilation_passed": true
+  },
+  "actual_R5_IPA_tested": true,
+  "actual_R5_receipt_emitted": false,
+  "limitations": [
+    "Actual signed R5 was independently re-read and recomputed in memory; signatures/profiles and Simulator behavior remain separate gates.",
+    "Marker and direct-call checks prove selected compiled presence, not exhaustive control-flow reachability, physical orientation, UI or posting behavior.",
+    "Source revision input is an expected provenance label; the separate pinned CI/signature verifier must bind the delivered artifact to source."
+  ],
+  "product_or_service_mutations": "none; negative adapter probes modified only temporary in-memory bytearrays",
+  "actual_R5_independent_rerun": {
+    "ipa_bytes": 140249233,
+    "ipa_sha256": "9c3738034f635dbe8dcc958086af3a14e2f5e6870ded0e27dc1f1d3e8c99dcf6",
+    "all_recomputed_native_and_adapter_fields_match_frozen_receipt": true,
+    "frozen_receipt_sha256": "54309a6239e5179e672990db85151c589862d551056c24aaa871f62ee7a47092",
+    "frozen_receipt_not_modified": true,
+    "factory_context_count": 3,
+    "writer_count": 6,
+    "unchanged_native_ranges": 57,
+    "native_text_sha256": "c550c2d2911686a843cc1d586f6cc3b84615a0d3a11b1c8f9b6ba81f6bb142f0",
+    "adapter_bytes": 175424,
+    "adapter_sha256": "76efe8c152efab318dac628dcef6fe66b494179ad96c8ae5c8d8f843072403bd",
+    "front_transform_capture_BL_sites": [
+      "0x9850",
+      "0x9ac4"
+    ],
+    "all_compiled_R5_markers_and_overlap_geometry_checks_passed": true,
+    "simulator_validation": "separate pending gate, not evaluated here"
+  }
+}

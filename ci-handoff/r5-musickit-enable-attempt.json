@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "mode": "scoped_music_kit_enable",
+  "target_bundle_identifier": "com.ayato.bereal493",
+  "apple_resources_created_or_modified": null,
+  "apple_certificate_or_signing_private_key_decoded": false,
+  "signed_ipa_created": false,
+  "runtime_music_request_tested": false,
+  "registration_read_allowed": true,
+  "capability_read_allowed": true,
+  "music_kit_capability_present": false,
+  "music_kit_runtime_service_status_independently_verified": false,
+  "exact_registration_count": 1,
+  "compatible_registration_count": 1,
+  "registration_platform": "UNIVERSAL",
+  "capability_record_count": 1,
+  "music_kit_capability_record_count": 0,
+  "music_kit_records": [],
+  "inspection_status": "music_kit_record_not_listed",
+  "interpretation": "MUSIC_KIT is an App Service identifier in pinned Fastlane 2.241.0. This records API configuration evidence; actual MusicKit token/catalog access was not tested.",
+  "activation_requested": true,
+  "activation_attempted": true,
+  "music_kit_created": false,
+  "configuration_readback_verified": false,
+  "activation_status": "creation_failed_or_unconfirmed",
+  "creation_failure": {
+    "http_status": 409,
+    "apple_error_codes": []
+  },
+  "recorded_at": "2026-12-02T14:11:01.606753Z"
+}
