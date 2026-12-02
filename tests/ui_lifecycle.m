@@ -220,6 +220,8 @@ static Class BRFixtureNamedClass(const char *name) {
     UIView *menuHit = [overlay hitTest:menuPoint withEvent:nil];
     CHECK(menuHit == menuAction || [menuHit isDescendantOfView:menuAction], @"owned_menu_content_hit");
     [menuContent removeFromSuperview];
+    [self textEntryOverlapChecks];
+    if (self.finished) return;
     UIView *cover = [[UIView alloc] initWithFrame:self.firstWindow.bounds]; cover.backgroundColor = UIColor.redColor;
     [self.firstWindow addSubview:cover]; [self.firstWindow bringSubviewToFront:cover];
     CHECK([self visible] && overlay.windowLevel > self.firstWindow.windowLevel
@@ -259,6 +261,46 @@ static Class BRFixtureNamedClass(const char *name) {
         CHECK(count == 1, @"single_visible_overlay");
         [self failedPresenter];
     }];
+}
+- (void)textEntryOverlapChecks {
+    UIView *content = self.firstWindow.rootViewController.view;
+    CGRect buttonInOverlay = [self.ui.button convertRect:self.ui.button.bounds toView:self.ui.overlayWindow];
+    CGRect buttonInHost = [self.ui.overlayWindow convertRect:buttonInOverlay toWindow:self.firstWindow];
+    CGRect entryFrame = [content convertRect:buttonInHost fromView:self.firstWindow];
+    BRSelectedPair *previousPair = [BRState currentAt:NSDate.date];
+    BRSelectedRealMoji *previousRealMoji = [BRRealMojiSelection currentAt:NSDate.date];
+    NSData *data = BRJPEG([self image]);
+    BRSelectedPair *pair = [[BRSelectedPair alloc] initWithBack:data front:data expires:[NSDate dateWithTimeIntervalSinceNow:180]];
+    BRSelectedRealMoji *single = [[BRSelectedRealMoji alloc] initWithData:data expires:[NSDate dateWithTimeIntervalSinceNow:180]];
+    [BRState arm:pair]; [BRRealMojiSelection arm:single];
+    UITextField *field = [[UITextField alloc] initWithFrame:entryFrame];
+    field.placeholder = @"Search music";
+    [content addSubview:field];
+    [self.ui attach];
+    CHECK(self.ui.overlayWindow.hidden && !self.ui.busy && !self.ui.picker && !self.ui.assignment
+          && [BRState currentAt:NSDate.date] == pair && [BRRealMojiSelection currentAt:NSDate.date] == single,
+          @"text_entry_overlap_hides_overlay_preserves_selection");
+    [field removeFromSuperview];
+    [self.ui attach];
+    CHECK([self visible] && !self.ui.busy && [BRState currentAt:NSDate.date] == pair
+          && [BRRealMojiSelection currentAt:NSDate.date] == single, @"text_entry_removal_restores_overlay");
+
+    // A hidden input, or one fully clipped by a parent away from the button,
+    // must not hide the photo control merely because its raw bounds overlap.
+    field.hidden = YES; field.frame = entryFrame; [content addSubview:field];
+    [self.ui attach];
+    BOOL hiddenIgnored = [self visible];
+    UIView *clipping = [[UIView alloc] initWithFrame:CGRectMake(CGRectGetMaxX(entryFrame) + 40,
+                                                               CGRectGetMinY(entryFrame), 20, 20)];
+    clipping.clipsToBounds = YES; [content addSubview:clipping];
+    [clipping addSubview:field];
+    field.hidden = NO; field.frame = [content convertRect:entryFrame toView:clipping];
+    [self.ui attach];
+    CHECK(hiddenIgnored && [self visible] && !self.ui.busy && [BRState currentAt:NSDate.date] == pair
+          && [BRRealMojiSelection currentAt:NSDate.date] == single, @"text_entry_hidden_and_clipped_ignored");
+    [clipping removeFromSuperview];
+    [BRState arm:previousPair]; [BRRealMojiSelection arm:previousRealMoji];
+    [self.ui attach];
 }
 - (void)failedPresenter {
     BRFixtureUI *ui = (BRFixtureUI *)self.ui;

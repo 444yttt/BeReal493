@@ -338,6 +338,14 @@ static NSData *BRJPEG(UIImage *image) {
 }
 @end
 
+static CGRect BRRectInOverlay(UIView *source, UIWindow *overlayWindow, UIView *overlayRoot) {
+    UIWindow *window=source.window;
+    if (!window || window.windowScene!=overlayWindow.windowScene) return CGRectNull;
+    CGRect rect=[source convertRect:source.bounds toView:window];
+    rect=[window convertRect:rect toWindow:overlayWindow];
+    return [overlayRoot convertRect:rect fromView:overlayWindow];
+}
+
 @interface BRPhotoOverlayController : UIViewController
 @property(nonatomic,weak) BRCameraRollUI *coordinator;
 @end
@@ -366,6 +374,7 @@ static NSData *BRJPEG(UIImage *image) {
 - (UIWindow *)window;
 - (UIViewController *)presenter;
 - (void)layoutButton;
+- (BOOL)buttonOverlapsTextEntry;
 - (void)resetSelection;
 - (void)abandonSelection;
 - (void)presentAssignmentIfReady;
@@ -461,6 +470,28 @@ static NSData *BRJPEG(UIImage *image) {
     CGFloat top=MAX(insets.top+12,MIN(insets.top+72,CGRectGetHeight(view.bounds)-insets.bottom-56));
     self.button.frame=CGRectMake(insets.left+12,top,width,44);
 }
+- (BOOL)buttonOverlapsTextEntry {
+    UIView *overlay=self.overlayWindow.rootViewController.viewIfLoaded;
+    UIView *content=[self presenter].viewIfLoaded;
+    if (!overlay || !content.window) return NO;
+    CGRect button=[self.button convertRect:self.button.bounds toView:overlay];
+    NSMutableArray<UIView *> *pending=[NSMutableArray arrayWithObject:content];
+    NSUInteger visited=0;
+    while (pending.count && visited++<1024) {
+        UIView *candidate=pending.lastObject; [pending removeLastObject];
+        if (candidate.hidden || candidate.alpha<0.01) continue;
+        if ([candidate isKindOfClass:UITextField.class] || [candidate isKindOfClass:UITextView.class] ||
+            [candidate isKindOfClass:UISearchBar.class]) {
+            CGRect visible=BRRectInOverlay(candidate,self.overlayWindow,overlay);
+            for (UIView *parent=candidate.superview; parent; parent=parent.superview) {
+                if (parent.clipsToBounds) visible=CGRectIntersection(visible,BRRectInOverlay(parent,self.overlayWindow,overlay));
+            }
+            if (!CGRectIsEmpty(visible) && !CGRectIsNull(visible) && CGRectIntersectsRect(button,visible)) return YES;
+        }
+        [pending addObjectsFromArray:candidate.subviews];
+    }
+    return NO;
+}
 - (void)presentAssignmentIfReady {
     if (!self.pendingImages) return;
     UIWindow *host=self.selectionWindow; UIViewController *presenter=self.selectionPresenter;
@@ -537,7 +568,9 @@ static NSData *BRJPEG(UIImage *image) {
         self.button.hidden=NO; self.button.enabled=YES; self.button.alpha=1;
         [self layoutButton];
         // Visibility never makes this window key. Empty overlay areas pass through.
-        self.overlayWindow.hidden=self.picker!=nil || self.assignment!=nil;
+        // A native search or login field must remain usable. Re-evaluate on
+        // every refresh, so closing that screen restores the photo control.
+        self.overlayWindow.hidden=self.picker!=nil || self.assignment!=nil || [self buttonOverlapsTextEntry];
     } @finally { self.attaching=NO; }
 }
 - (void)clearSelection {

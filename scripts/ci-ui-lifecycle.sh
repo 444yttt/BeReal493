@@ -140,7 +140,7 @@ command(['codesign', '--force', '--sign', '-', '--timestamp=none', str(app)])
 simctl('install', udid, str(app), timeout=120)
 container = Path(simctl('get_app_container', udid, bundle_id, 'data'))
 environment = dict(os.environ, SIMCTL_CHILD_BRUI_TEST_NONCE=nonce)
-initial_pid = launched_pid(simctl('launch', '--terminate-running-process', udid, bundle_id, env=environment))
+initial_pid = launched_pid(simctl('launch', '--terminate-running-process', udid, bundle_id, env=environment, timeout=120))
 print('UIKit fixture: launched actual UIKit scene', flush=True)
 result_path = container / 'Documents/ui-lifecycle-result.json'
 phase_path = container / 'Documents/ui-lifecycle-phase.json'
@@ -152,6 +152,8 @@ while time.monotonic() < deadline:
         required = {
             'visible_non_key_overlay', 'inside_button_hit', 'outside_button_passthrough',
             'owned_menu_content_hit',
+            'text_entry_overlap_hides_overlay_preserves_selection',
+            'text_entry_removal_restores_overlay', 'text_entry_hidden_and_clipped_ignored',
             'app_subview_cannot_cover_overlay', 'same_window_relayout', 'safe_area_relayout',
             'key_window_switch', 'single_visible_overlay', 'root_controller_replacement',
             'detached_presenter_recovers', 'nil_presenter_recovers', 'busy_key_window_switch_recovers',
@@ -179,7 +181,7 @@ while time.monotonic() < deadline:
         checks = result.get('checks', [])
         names = {item.get('name') for item in checks if item.get('passed') is True}
         # Verify dynamic branch multiplicities as well as the complete check set.
-        # This keeps the historical 36 assertions/28 names and adds R5's 35/27.
+        # This keeps the historical 36 assertions/28 names and adds R5's 38/30.
         from collections import Counter
         expected_counts = Counter({name: 1 for name in required})
         expected_counts.update({
@@ -192,7 +194,7 @@ while time.monotonic() < deadline:
         valid = (result.get('suite') == 'bereal493-real-uikit-lifecycle-v1'
                  and result.get('nonce') == nonce and result.get('passed') is True
                  and names == required and all(item.get('passed') is True for item in checks)
-                 and actual_counts == expected_counts and len(checks) == 71
+                 and actual_counts == expected_counts and len(checks) == 74
                  and switched)
         (output / 'ui-lifecycle-result.json').write_text(json.dumps(result, indent=2) + '\n')
         if not valid:

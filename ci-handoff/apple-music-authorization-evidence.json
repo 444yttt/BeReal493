@@ -1,0 +1,268 @@
+{
+  "status": "verified_apple_music_native_connection_preconditions_and_persistence",
+  "assertion_count": 35,
+  "checks": [
+    {
+      "name": "native_not_determined_case_data_import",
+      "passed": true
+    },
+    {
+      "name": "native_authorized_case_data_import",
+      "passed": true
+    },
+    {
+      "name": "connection_bool_storage_key",
+      "passed": true
+    },
+    {
+      "name": "actual_objc_selector_standardUserDefaults",
+      "passed": true,
+      "selector_reference_offset": "0x410f6c0"
+    },
+    {
+      "name": "actual_objc_selector_setBool:forKey:",
+      "passed": true,
+      "selector_reference_offset": "0x4108df8"
+    },
+    {
+      "name": "actual_objc_selector_boolForKey:",
+      "passed": true,
+      "selector_reference_offset": "0x40f8c00"
+    },
+    {
+      "name": "instruction_8df2f8",
+      "passed": true,
+      "file_offset": "0x8df2f8",
+      "mnemonic": "ldr",
+      "operands": "x1, [x8, #0x6c0]"
+    },
+    {
+      "name": "instruction_8df2fc",
+      "passed": true,
+      "file_offset": "0x8df2fc",
+      "mnemonic": "bl",
+      "operands": "#0x10315a294"
+    },
+    {
+      "name": "instruction_8df328",
+      "passed": true,
+      "file_offset": "0x8df328",
+      "mnemonic": "mov",
+      "operands": "x0, x21"
+    },
+    {
+      "name": "instruction_8df32c",
+      "passed": true,
+      "file_offset": "0x8df32c",
+      "mnemonic": "bl",
+      "operands": "#0x1008df02c"
+    },
+    {
+      "name": "instruction_8df130",
+      "passed": true,
+      "file_offset": "0x8df130",
+      "mnemonic": "bl",
+      "operands": "#0x103152770"
+    },
+    {
+      "name": "instruction_8df138",
+      "passed": true,
+      "file_offset": "0x8df138",
+      "mnemonic": "ldr",
+      "operands": "x8, [x8, #0x1c8]"
+    },
+    {
+      "name": "instruction_8df21c",
+      "passed": true,
+      "file_offset": "0x8df21c",
+      "mnemonic": "tbz",
+      "operands": "w25, #0, #0x1008df264"
+    },
+    {
+      "name": "instruction_8df258",
+      "passed": true,
+      "file_offset": "0x8df258",
+      "mnemonic": "bl",
+      "operands": "#0x10315a294"
+    },
+    {
+      "name": "instruction_8de268",
+      "passed": true,
+      "file_offset": "0x8de268",
+      "mnemonic": "bl",
+      "operands": "#0x103152770"
+    },
+    {
+      "name": "instruction_8de270",
+      "passed": true,
+      "file_offset": "0x8de270",
+      "mnemonic": "ldr",
+      "operands": "x8, [x8, #0x1d8]"
+    },
+    {
+      "name": "instruction_8de378",
+      "passed": true,
+      "file_offset": "0x8de378",
+      "mnemonic": "b",
+      "operands": "#0x103152788"
+    },
+    {
+      "name": "instruction_8de3f0",
+      "passed": true,
+      "file_offset": "0x8de3f0",
+      "mnemonic": "tbnz",
+      "operands": "w8, #0, #0x1008de45c"
+    },
+    {
+      "name": "instruction_8de408",
+      "passed": true,
+      "file_offset": "0x8de408",
+      "mnemonic": "ldr",
+      "operands": "x9, [x9, #0x1c8]"
+    },
+    {
+      "name": "instruction_8de458",
+      "passed": true,
+      "file_offset": "0x8de458",
+      "mnemonic": "tbz",
+      "operands": "w20, #0, #0x1008de4a8"
+    },
+    {
+      "name": "instruction_8de4c8",
+      "passed": true,
+      "file_offset": "0x8de4c8",
+      "mnemonic": "strb",
+      "operands": "wzr, [x1]"
+    },
+    {
+      "name": "instruction_8de4a4",
+      "passed": true,
+      "file_offset": "0x8de4a4",
+      "mnemonic": "b",
+      "operands": "#0x103152758"
+    },
+    {
+      "name": "instruction_8de5e4",
+      "passed": true,
+      "file_offset": "0x8de5e4",
+      "mnemonic": "bl",
+      "operands": "#0x10315274c"
+    },
+    {
+      "name": "instruction_8de5e8",
+      "passed": true,
+      "file_offset": "0x8de5e8",
+      "mnemonic": "tbz",
+      "operands": "w0, #0, #0x1008de65c"
+    },
+    {
+      "name": "instruction_8de684",
+      "passed": true,
+      "file_offset": "0x8de684",
+      "mnemonic": "mov",
+      "operands": "w8, #1"
+    },
+    {
+      "name": "instruction_8de688",
+      "passed": true,
+      "file_offset": "0x8de688",
+      "mnemonic": "strb",
+      "operands": "w8, [x1]"
+    },
+    {
+      "name": "instruction_8de794",
+      "passed": true,
+      "file_offset": "0x8de794",
+      "mnemonic": "bl",
+      "operands": "#0x10314e690"
+    },
+    {
+      "name": "instruction_8de870",
+      "passed": true,
+      "file_offset": "0x8de870",
+      "mnemonic": "bl",
+      "operands": "#0x10315a294"
+    },
+    {
+      "name": "instruction_8de98c",
+      "passed": true,
+      "file_offset": "0x8de98c",
+      "mnemonic": "and",
+      "operands": "w0, w8, #1"
+    },
+    {
+      "name": "instruction_8dea40",
+      "passed": true,
+      "file_offset": "0x8dea40",
+      "mnemonic": "mov",
+      "operands": "w0, #0"
+    },
+    {
+      "name": "error_case_appleMusicAccessNotGranted",
+      "passed": true
+    },
+    {
+      "name": "error_case_appleMusicSubsciptionNotActive",
+      "passed": true
+    },
+    {
+      "name": "r4_unchanged_connection_auth_and_subscription_chain",
+      "passed": true
+    },
+    {
+      "name": "r4_unchanged_authenticator_initializer",
+      "passed": true
+    },
+    {
+      "name": "r4_unchanged_apple_music_client_constructor",
+      "passed": true
+    }
+  ],
+  "native_flow": [
+    "Read current MusicAuthorization status",
+    "Call MusicAuthorization.request()",
+    "Require authorized status (with original notDetermined handling)",
+    "Await MusicSubscription.current",
+    "Require canPlayCatalogContent",
+    "Publish actual authorization result and persist the connection bool in standard UserDefaults"
+  ],
+  "native_error_cases": [
+    "appleMusicAccessNotGranted",
+    "appleMusicSubsciptionNotActive"
+  ],
+  "subscription_call_throw_path_returns_failure": true,
+  "connection_storage": {
+    "kind": "standard NSUserDefaults",
+    "key": "AppleMusic.Authenticator.isAuthenticated",
+    "foreign_keychain_factory_in_this_authenticator": false
+  },
+  "token_forwarding_scope": "The examined authenticator stores only a boolean and invokes native MusicKit authorization/subscription APIs; it has no user-token, developer-token or BeReal OAuth endpoint path.",
+  "unchanged_r4_code_ranges": [
+    {
+      "label": "connection_auth_and_subscription_chain",
+      "offset": "0x8de170",
+      "bytes": 2292,
+      "original_and_r4_sha256": "465fba0ab39e76c93176bc9529c50909472df7ae00989e20bd5acf086a73b564"
+    },
+    {
+      "label": "authenticator_initializer",
+      "offset": "0x8df02c",
+      "bytes": 668,
+      "original_and_r4_sha256": "6edd5c367a1e99efa5caa4f6e8f2da242f91313b150341b00037b2730b16c8ba"
+    },
+    {
+      "label": "apple_music_client_constructor",
+      "offset": "0x8df2cc",
+      "bytes": 332,
+      "original_and_r4_sha256": "4d32cc61c9d5e83ffa9f5c710f27c2310426661f072b1b9e798832d15a36ac5e"
+    }
+  ],
+  "candidate_repair_boundary": "Restore MusicKit service configuration for the re-signed app identifier if missing, or repair the actual native authorization/subscription error. A runtime error and service readback are required to choose the cause.",
+  "unsupported_changes": [
+    "Do not fake authorized/subscribed state or remove native subscription checks.",
+    "Do not claim the separate Spotify keychain repair restores Apple Music.",
+    "Do not assume changing NSBundle identity can satisfy MusicKit server or signature checks."
+  ],
+  "device_runtime": "not tested",
+  "apple_account_or_service_mutations": "none"
+}

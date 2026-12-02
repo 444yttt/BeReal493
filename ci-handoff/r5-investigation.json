@@ -10,8 +10,8 @@
     "status": "passed"
   },
   "uikit_expected": {
-    "assertions": 71,
-    "unique_checks": 55,
+    "assertions": 74,
+    "unique_checks": 58,
     "executed": false
   },
   "spotify_storage_native_checks": 64,
@@ -21,7 +21,7 @@
   "all_main_patch_instruction_spans": 6,
   "combined_preinjection_main_sha256": "365ae1b88777e4fa800463a63e2cd128b3129b39ef5f98c1b5c02f5e2c04df75",
   "oauth_url_types_sha256": "ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153",
-  "music_provider_user_clarification": "pending",
+  "music_provider_user_clarification": "Apple Music",
   "realmoji_scope": "one-photo library selection used by next matched native capture",
   "apple_music_app_service_state": "not established",
   "apple_resources_changed": false,
@@ -29,5 +29,37 @@
   "live_post_performed": false,
   "device_installation": "not tested",
   "posting": "not tested",
-  "current_verified_r4_url": "https://bereal493-apple-auth.a-yt.chatgpt.site/?v=c1759fc9853f"
+  "current_verified_r4_url": "https://bereal493-apple-auth.a-yt.chatgpt.site/?v=c1759fc9853f",
+  "realmoji_user_clarification": "confirmed gallery image registration and sending",
+  "apple_music_primary_repair_pending": true,
+  "spotify_storage_fix_is_apple_music_fix": false,
+  "music_kit_api_probe": {
+    "branch": "codex/bereal-music-access-20261202",
+    "get_only_first_commit": "a69ccedb55b113a3b18e5478adde247e47bcfa0f",
+    "get_only_first_run": 46897046110,
+    "first_capability_http_status": 400,
+    "retry_commit": "09b60bbba52e44358de4557459ea21f2a906557a",
+    "apple_resources_modified": false,
+    "retry_run_id": 46897827687,
+    "retry_music_kit_record_count": 0,
+    "enable_commit": "54738b2822c7f64c0531560631c6a6b2a654b3e3",
+    "enable_status": "pending CI readback"
+  },
+  "baseline_source_ci": {
+    "source": "e356bd8aefbdf29dd9e5976cc972879373eeb410",
+    "run_id": 46895551434,
+    "attempt": 2,
+    "job_id": 143515188020,
+    "assertions": 71,
+    "unique_checks": 55,
+    "status": "passed"
+  },
+  "user_runtime_report": {
+    "apple_music_permission_prompt_shown": false,
+    "r4_externally_resigned": true,
+    "spotify_link_unavailable": true,
+    "music_recommendations_load_error_screenshot": true,
+    "photo_overlay_obscures_music_search": true
+  },
+  "overlay_input_overlap_fix_implemented": true
 }
