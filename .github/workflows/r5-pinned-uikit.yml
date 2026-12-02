@@ -1,0 +1,47 @@
+name: BeReal493 pinned R5 UIKit verification
+on:
+  push:
+    branches: [codex/r5-pinned-uikit-20261202]
+    paths: ['.github/workflows/r5-pinned-uikit.yml']
+permissions:
+  contents: read
+jobs:
+  pinned_native:
+    if: ${{ github.repository == '444yttt/BeReal493' && github.ref == 'refs/heads/codex/r5-pinned-uikit-20261202' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1aaf588a0e30f0802580f22a2745a1e9be9e227a
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prove the exact immutable product source under test
+        shell: bash
+        run: |
+          set -euo pipefail
+          bereal_expected_source=1aaf588a0e30f0802580f22a2745a1e9be9e227a
+          test "$(git rev-parse HEAD)" = "$bereal_expected_source"
+          git diff --exit-code
+          mkdir -p output
+          git rev-parse HEAD > output/source-commit.txt
+      - name: Install the pinned test dependency
+        run: python3 -m pip install --disable-pip-version-check -r scripts/requirements-auth-tools.txt
+      - name: Run the unchanged source and IPA-inspector suite
+        run: python3 -m unittest discover -s tests -v
+      - name: Exercise the unchanged 74-assertion UIKit fixture
+        timeout-minutes: 15
+        run: bash scripts/ci-ui-lifecycle.sh
+      - name: Run native state/orientation tests and ARM64 compilation
+        run: bash scripts/ci-native.sh
+      - name: Save source proof and native evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BeReal493-native-pinned-1aaf
+          path: output/
+          if-no-files-found: error
+          retention-days: 1
