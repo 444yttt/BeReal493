@@ -1,0 +1,441 @@
+{
+  "status": "verified_exact_original_music_credentials_storage_defect_present_in_signed_r4",
+  "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+  "signed_r4_ipa_sha256": "c1759fc9853fcbe724a9041c4101affce99848d21c9302bbd79adba0532cb589",
+  "assertion_count": 64,
+  "checks": [
+    {
+      "name": "exact_original_main_sha",
+      "passed": true
+    },
+    {
+      "name": "exact_signed_r4_ipa_sha",
+      "passed": true
+    },
+    {
+      "name": "signed_root_signature_superblob",
+      "passed": true
+    },
+    {
+      "name": "r4_has_own_keychain_group",
+      "passed": true
+    },
+    {
+      "name": "r4_does_not_grant_original_group",
+      "passed": true
+    },
+    {
+      "name": "factory_descriptor_name",
+      "passed": true
+    },
+    {
+      "name": "factory_descriptor_accessor",
+      "passed": true
+    },
+    {
+      "name": "factory_protocol_name",
+      "passed": true
+    },
+    {
+      "name": "factory_conformance_type",
+      "passed": true
+    },
+    {
+      "name": "factory_conformance_protocol",
+      "passed": true
+    },
+    {
+      "name": "factory_conformance_witness_pattern",
+      "passed": true
+    },
+    {
+      "name": "factory_witness_conformance",
+      "passed": true
+    },
+    {
+      "name": "factory_witness_make_implementation",
+      "passed": true
+    },
+    {
+      "name": "instruction_93c7b0",
+      "passed": true,
+      "file_offset": "0x93c7b0",
+      "mnemonic": "b",
+      "operands": "#0x10093c720"
+    },
+    {
+      "name": "instruction_93c764",
+      "passed": true,
+      "file_offset": "0x93c764",
+      "mnemonic": "bl",
+      "operands": "#0x10093c6b8"
+    },
+    {
+      "name": "instruction_93c710",
+      "passed": true,
+      "file_offset": "0x93c710",
+      "mnemonic": "adrp",
+      "operands": "x1, #0x10093c000"
+    },
+    {
+      "name": "instruction_93c714",
+      "passed": true,
+      "file_offset": "0x93c714",
+      "mnemonic": "add",
+      "operands": "x1, x1, #0x1b4"
+    },
+    {
+      "name": "instruction_93c718",
+      "passed": true,
+      "file_offset": "0x93c718",
+      "mnemonic": "bl",
+      "operands": "#0x10315b0ec"
+    },
+    {
+      "name": "instruction_8581fc",
+      "passed": true,
+      "file_offset": "0x8581fc",
+      "mnemonic": "add",
+      "operands": "x9, x9, #0x6b8"
+    },
+    {
+      "name": "instruction_858270",
+      "passed": true,
+      "file_offset": "0x858270",
+      "mnemonic": "add",
+      "operands": "x2, sp, #0x80"
+    },
+    {
+      "name": "instruction_85827c",
+      "passed": true,
+      "file_offset": "0x85827c",
+      "mnemonic": "bl",
+      "operands": "#0x1008fc88c"
+    },
+    {
+      "name": "instruction_8584ac",
+      "passed": true,
+      "file_offset": "0x8584ac",
+      "mnemonic": "add",
+      "operands": "x9, x9, #0x6b8"
+    },
+    {
+      "name": "instruction_858520",
+      "passed": true,
+      "file_offset": "0x858520",
+      "mnemonic": "add",
+      "operands": "x2, sp, #0x80"
+    },
+    {
+      "name": "instruction_85852c",
+      "passed": true,
+      "file_offset": "0x85852c",
+      "mnemonic": "bl",
+      "operands": "#0x1008fc88c"
+    },
+    {
+      "name": "spotify_credential_storage_key",
+      "passed": true
+    },
+    {
+      "name": "instruction_8fc990",
+      "passed": true,
+      "file_offset": "0x8fc990",
+      "mnemonic": "ldr",
+      "operands": "x26, [x22, #8]"
+    },
+    {
+      "name": "instruction_8fc9d8",
+      "passed": true,
+      "file_offset": "0x8fc9d8",
+      "mnemonic": "mov",
+      "operands": "x0, #0x1d"
+    },
+    {
+      "name": "instruction_8fc9f0",
+      "passed": true,
+      "file_offset": "0x8fc9f0",
+      "mnemonic": "blr",
+      "operands": "x26"
+    },
+    {
+      "name": "whole_factory_function_boundary",
+      "passed": true
+    },
+    {
+      "name": "exact_original_factory_context",
+      "passed": true
+    },
+    {
+      "name": "actual_signed_r4_factory_still_original",
+      "passed": true
+    },
+    {
+      "name": "music_service_name",
+      "passed": true
+    },
+    {
+      "name": "foreign_group_swift_small_string",
+      "passed": true
+    },
+    {
+      "name": "instruction_93c1e4",
+      "passed": true,
+      "file_offset": "0x93c1e4",
+      "mnemonic": "movk",
+      "operands": "x2, #0x6542, lsl #48"
+    },
+    {
+      "name": "instruction_93c1f0",
+      "passed": true,
+      "file_offset": "0x93c1f0",
+      "mnemonic": "movk",
+      "operands": "x3, #0xec00, lsl #48"
+    },
+    {
+      "name": "instruction_93c200",
+      "passed": true,
+      "file_offset": "0x93c200",
+      "mnemonic": "bl",
+      "operands": "#0x1008ceec0"
+    },
+    {
+      "name": "instruction_93c208",
+      "passed": true,
+      "file_offset": "0x93c208",
+      "mnemonic": "mov",
+      "operands": "w0, #1"
+    },
+    {
+      "name": "instruction_93c20c",
+      "passed": true,
+      "file_offset": "0x93c20c",
+      "mnemonic": "bl",
+      "operands": "#0x1008cf448"
+    },
+    {
+      "name": "instruction_93c374",
+      "passed": true,
+      "file_offset": "0x93c374",
+      "mnemonic": "bl",
+      "operands": "#0x1008d0178"
+    },
+    {
+      "name": "instruction_93c378",
+      "passed": true,
+      "file_offset": "0x93c378",
+      "mnemonic": "cbz",
+      "operands": "x21, #0x10093c3c4"
+    },
+    {
+      "name": "instruction_93c398",
+      "passed": true,
+      "file_offset": "0x93c398",
+      "mnemonic": "mov",
+      "operands": "w1, #1"
+    },
+    {
+      "name": "instruction_93c39c",
+      "passed": true,
+      "file_offset": "0x93c39c",
+      "mnemonic": "mov",
+      "operands": "w2, #1"
+    },
+    {
+      "name": "instruction_93c5ac",
+      "passed": true,
+      "file_offset": "0x93c5ac",
+      "mnemonic": "bl",
+      "operands": "#0x1008d1a98"
+    },
+    {
+      "name": "instruction_8f0788",
+      "passed": true,
+      "file_offset": "0x8f0788",
+      "mnemonic": "blr",
+      "operands": "x8"
+    },
+    {
+      "name": "instruction_8f078c",
+      "passed": true,
+      "file_offset": "0x8f078c",
+      "mnemonic": "cbz",
+      "operands": "x21, #0x1008f07ec"
+    },
+    {
+      "name": "instruction_8f07c4",
+      "passed": true,
+      "file_offset": "0x8f07c4",
+      "mnemonic": "mov",
+      "operands": "w0, #0"
+    },
+    {
+      "name": "instruction_8f0824",
+      "passed": true,
+      "file_offset": "0x8f0824",
+      "mnemonic": "mov",
+      "operands": "w8, #1"
+    },
+    {
+      "name": "instruction_8f0848",
+      "passed": true,
+      "file_offset": "0x8f0848",
+      "mnemonic": "bl",
+      "operands": "#0x10314e690"
+    },
+    {
+      "name": "verified_spotify_callback_still_registered",
+      "passed": true
+    },
+    {
+      "name": "instruction_8f2090",
+      "passed": true,
+      "file_offset": "0x8f2090",
+      "mnemonic": "mov",
+      "operands": "x0, #0x6562"
+    },
+    {
+      "name": "instruction_8f2094",
+      "passed": true,
+      "file_offset": "0x8f2094",
+      "mnemonic": "movk",
+      "operands": "x0, #0x6572, lsl #16"
+    },
+    {
+      "name": "instruction_8f2098",
+      "passed": true,
+      "file_offset": "0x8f2098",
+      "mnemonic": "movk",
+      "operands": "x0, #0x612e, lsl #32"
+    },
+    {
+      "name": "instruction_8f209c",
+      "passed": true,
+      "file_offset": "0x8f209c",
+      "mnemonic": "movk",
+      "operands": "x0, #0x6c, lsl #48"
+    },
+    {
+      "name": "instruction_8f2398",
+      "passed": true,
+      "file_offset": "0x8f2398",
+      "mnemonic": "mov",
+      "operands": "x0, #0x6562"
+    },
+    {
+      "name": "instruction_8f239c",
+      "passed": true,
+      "file_offset": "0x8f239c",
+      "mnemonic": "movk",
+      "operands": "x0, #0x6572, lsl #16"
+    },
+    {
+      "name": "instruction_8f23a0",
+      "passed": true,
+      "file_offset": "0x8f23a0",
+      "mnemonic": "movk",
+      "operands": "x0, #0x612e, lsl #32"
+    },
+    {
+      "name": "instruction_8f23a4",
+      "passed": true,
+      "file_offset": "0x8f23a4",
+      "mnemonic": "movk",
+      "operands": "x0, #0x6c, lsl #48"
+    },
+    {
+      "name": "spotify_callback_small_string_value",
+      "passed": true
+    },
+    {
+      "name": "r4_native_range_unchanged_music_factory",
+      "passed": true
+    },
+    {
+      "name": "r4_native_range_unchanged_credential_read",
+      "passed": true
+    },
+    {
+      "name": "r4_native_range_unchanged_credential_write",
+      "passed": true
+    },
+    {
+      "name": "r4_native_range_unchanged_concrete_factory_make",
+      "passed": true
+    },
+    {
+      "name": "r4_native_range_unchanged_oauth_session",
+      "passed": true
+    },
+    {
+      "name": "r4_native_range_unchanged_music_manager_init",
+      "passed": true
+    }
+  ],
+  "factory_context": {
+    "offset": "0x93c1b4",
+    "bytes": 124,
+    "original_sha256": "8dbd1edcab7204a4f835dfcfe59a11eec2979c202fe74e0be33035273e7a343f",
+    "service": "com.bereal.BRMusic",
+    "access_group": "group.BeReal",
+    "final_argument_writers": [
+      "0x93c1e4",
+      "0x93c1f0"
+    ]
+  },
+  "candidate_repair": "Omit only the explicit foreign access-group arguments in this exact singleton factory; preserve service, accessibility, key names and native authentication errors.",
+  "scope": "Spotify credential storage. Apple Music automatic-token service requires separate investigation.",
+  "removed_bundle_alias_is_verified_spotify_cause": false,
+  "native_spotify_callback_scheme": "bere.al",
+  "callback_preserved_in_r4": true,
+  "unchanged_signed_r4_native_ranges": [
+    {
+      "name": "music_factory",
+      "offset": "0x93c1b4",
+      "bytes": 124,
+      "sha256": "8dbd1edcab7204a4f835dfcfe59a11eec2979c202fe74e0be33035273e7a343f",
+      "r4_unchanged": true
+    },
+    {
+      "name": "credential_read",
+      "offset": "0x93c2cc",
+      "bytes": 588,
+      "sha256": "1160c82de271035303b6c9a21026b02c3cf174dd500fef94ff10a82f232fa5dc",
+      "r4_unchanged": true
+    },
+    {
+      "name": "credential_write",
+      "offset": "0x93c518",
+      "bytes": 200,
+      "sha256": "8aa9d001f8118b43f0d4290cd0763f3767caf142ac9930c48a20f91576fc895b",
+      "r4_unchanged": true
+    },
+    {
+      "name": "concrete_factory_make",
+      "offset": "0x93c720",
+      "bytes": 144,
+      "sha256": "9c6823e820858c94e9acf580723bc37befb70ffd3c05671b3956a507d7ef1cf6",
+      "r4_unchanged": true
+    },
+    {
+      "name": "oauth_session",
+      "offset": "0x8f22c8",
+      "bytes": 428,
+      "sha256": "f5e7f6063c7f7a6b1871a9620e8ef745afbd42f5376a40645021bc8b19ccc362",
+      "r4_unchanged": true
+    },
+    {
+      "name": "music_manager_init",
+      "offset": "0x8fc88c",
+      "bytes": 1120,
+      "sha256": "e417c30112e57b407b6b4b83bf890115a44b2430b94d8793a2507bcf7c7d5744",
+      "r4_unchanged": true
+    }
+  ],
+  "device_runtime": "not tested",
+  "live_account_or_post_actions": "none",
+  "limits": [
+    "Static code/metadata/signing-rights evidence, not user-account or runtime-state inspection.",
+    "The repair cannot establish remote provider availability or additional server-granted capabilities."
+  ]
+}

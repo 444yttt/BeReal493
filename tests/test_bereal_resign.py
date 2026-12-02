@@ -286,6 +286,9 @@ class SigningInputTest(unittest.TestCase):
                 bundle = app if not suffix else app / 'PlugIns' / (suffix[1:] + '.appex')
                 bundle.mkdir(parents=True, exist_ok=True)
                 info = {'CFBundleIdentifier': module.PREFIX + suffix, 'CFBundleExecutable': 'Main'}
+                if not suffix:
+                    info.update(CFBundleURLTypes=[{'CFBundleURLSchemes': ['synthetic.callback']}],
+                                NSAppleMusicUsageDescription='Synthetic music permission')
                 (bundle / 'Info.plist').write_bytes(plistlib.dumps(info)); (bundle / 'Main').write_bytes(b'fixture-executable')
             current_key = fixture / 'current-key.pem'; alternate_p12 = fixture / 'alternate.p12'
             commands = []
@@ -312,7 +315,8 @@ class SigningInputTest(unittest.TestCase):
                 patch.object(module, 'signing_readiness', return_value=({}, device)), \
                 patch.object(module, 'select_existing_wildcard_profile', return_value=(b'profile-fixture', decoded)), \
                 patch.object(module, 'decrypt_input', return_value=Path('original.ipa')) as decrypt, \
-                patch.object(module, 'build_adapter', return_value=(payload, {'synthetic': 'auth-patch'}, {'synthetic': 'post-storage-patch'})), patch.object(module, 'get_profile') as provision, \
+                patch.object(module, 'build_adapter', return_value=(payload, {'synthetic': 'auth-patch'}, {'synthetic': 'post-storage-patch'}, {'synthetic': 'music-storage-patch'})), patch.object(module, 'get_profile') as provision, \
+                patch.object(module, 'OAUTH_URL_TYPES_SHA256', module.hashlib.sha256(json.dumps([{'CFBundleURLSchemes': ['synthetic.callback']}], sort_keys=True, separators=(',', ':')).encode()).hexdigest()), \
                 patch.object(module.Path, 'read_text', return_value='{}'), patch.object(module, 'run', side_effect=tool), \
                 patch.object(module.subprocess, 'run'), patch.object(module, 'encrypt_delivery', side_effect=capture_delivery), \
                 redirect_stdout(io.StringIO()):
@@ -328,6 +332,7 @@ class SigningInputTest(unittest.TestCase):
             self.assertEqual(captured['certificate_sha256'], module.hashlib.sha256(CERTIFICATE).hexdigest())
             self.assertEqual(captured['input_source_commit'], module.INPUT_SOURCE_COMMIT)
             self.assertEqual(captured['source_commit'], module.SOURCE_COMMIT)
+            self.assertEqual(captured['music_credentials_keychain_patch'], {'synthetic': 'music-storage-patch'})
             self.assertEqual(captured['input_recipient_certificate_sha256'], module.hashlib.sha256(b'current-certificate').hexdigest())
             self.assertEqual(captured['distinct_profile_count'], 1)
             self.assertEqual(captured['provisioned_bundle_count'], 5)

@@ -1,0 +1,136 @@
+{
+  "purpose": "Packaging-only integration probe using exact original and historical R4 adapter; not a new adapter build or signed delivery.",
+  "original_input_sha256": "e7d77665740c61f2b0d6eae21cb6052acd2add364db3f6b5fc9ef9198ac31cbc",
+  "combined_before_injection_main_sha256": "365ae1b88777e4fa800463a63e2cd128b3129b39ef5f98c1b5c02f5e2c04df75",
+  "actual_packaged_main_sha256": "26b14b81f6ed101ef4794074cac9134b0774e22108d15d4e04d1b7e2fb1abbdf",
+  "all_three_factory_contexts_verified": true,
+  "payload_after_original_header_padding_matches_expected": true,
+  "adapter_dependency_count": 1,
+  "stale_main_signature_load_command_removed": true,
+  "zip_crc": "passed",
+  "unsigned_probe_bytes": 141748013,
+  "package_receipt": {
+    "file": "BeReal493-R5-packaging-probe-UNSIGNED.ipa",
+    "sha256": "3d78b1b453bead513ab158b196b3c8a719dace4171fc002997dce74774dd5774",
+    "input_sha256": "e7d77665740c61f2b0d6eae21cb6052acd2add364db3f6b5fc9ef9198ac31cbc",
+    "auth_keychain_patch": {
+      "version": 1,
+      "purpose": "authentication_token_storage_own_app_keychain",
+      "policy": "Omit the explicit foreign App Group in the verified TokenStorage factory; use the permitted default app keychain group.",
+      "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+      "architecture": "ARM64",
+      "original_cryptid": 0,
+      "patch_instruction_count": 2,
+      "patch_span_bytes": 8,
+      "patches": [
+        {
+          "file_offset": 40707972,
+          "expected_hex": "42a8ecf2",
+          "replacement_hex": "020080d2",
+          "argument_register": "x2",
+          "replacement_operation": "mov x2, #0"
+        },
+        {
+          "file_offset": 40707984,
+          "expected_hex": "0380fdf2",
+          "replacement_hex": "030080d2",
+          "argument_register": "x3",
+          "replacement_operation": "mov x3, #0"
+        }
+      ],
+      "factory_context": {
+        "file_offset": 40707924,
+        "bytes": 80,
+        "original_sha256": "2123ac2ca5e05ae9fb1cefae62712ffdb82b83c04532c0e9c628be9056c09ebf",
+        "patched_sha256": "302b8c20305d7714d967af26ae82227bdffa6be46ca449a225af47d2e75b0d17"
+      },
+      "nil_encoding": "Swift.Optional<String>.none: x2=0 and x3=0; query builder skips kSecAttrAccessGroup when the high word is zero.",
+      "security_api_interception": false,
+      "foreign_keychain_access_granted": false
+    },
+    "post_storage_keychain_patch": {
+      "version": 1,
+      "purpose": "native_post_allowance_and_stable_device_storage_own_app_keychain",
+      "policy": "Omit the explicit foreign App Group only in the verified LocalStorage singleton factory; use the permitted default app keychain group.",
+      "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+      "auth_patched_input_main_sha256": "922e252e763e8061ab8a154f653ce0f390c332a17bebd49bd65237fc33db5a7e",
+      "architecture": "ARM64",
+      "original_cryptid": 0,
+      "patch_instruction_count": 2,
+      "patch_span_bytes": 8,
+      "patches": [
+        {
+          "file_offset": 9207756,
+          "expected_hex": "42a8ecf2",
+          "replacement_hex": "020080d2",
+          "argument_register": "x2",
+          "replacement_operation": "mov x2, #0"
+        },
+        {
+          "file_offset": 9207768,
+          "expected_hex": "0380fdf2",
+          "replacement_hex": "030080d2",
+          "argument_register": "x3",
+          "replacement_operation": "mov x3, #0"
+        }
+      ],
+      "factory_context": {
+        "file_offset": 9207708,
+        "bytes": 124,
+        "original_sha256": "d8c6f971527dc78e863cd2c044c9d611c7c3e6407c99b4f5e10702f834544e5e",
+        "patched_sha256": "a6d2908e2ae2c38d39d1f62c4b34a322ad733f15e3aa35bb814e7edbc2362c7a"
+      },
+      "nil_encoding": "Swift.Optional<String>.none: x2=0 and x3=0; the existing query builder omits kSecAttrAccessGroup.",
+      "security_api_interception": false,
+      "foreign_keychain_access_granted": false,
+      "quota_checks_bypassed": false,
+      "timing_checks_bypassed": false
+    },
+    "music_credentials_keychain_patch": {
+      "version": 1,
+      "purpose": "music_provider_credentials_storage_own_app_keychain",
+      "policy": "Omit the explicit foreign App Group only in the verified KeychainCredentialsStorageFactory singleton; use the permitted default app keychain group.",
+      "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+      "post_patched_input_main_sha256": "3e30150364fd1e128a27b22b189950d7e859e8549210338b70e10dae108e6ed0",
+      "architecture": "ARM64",
+      "original_cryptid": 0,
+      "patch_instruction_count": 2,
+      "patch_span_bytes": 8,
+      "patches": [
+        {
+          "file_offset": 9683428,
+          "expected_hex": "42a8ecf2",
+          "replacement_hex": "020080d2",
+          "argument_register": "x2",
+          "replacement_operation": "mov x2, #0"
+        },
+        {
+          "file_offset": 9683440,
+          "expected_hex": "0380fdf2",
+          "replacement_hex": "030080d2",
+          "argument_register": "x3",
+          "replacement_operation": "mov x3, #0"
+        }
+      ],
+      "factory_context": {
+        "file_offset": 9683380,
+        "bytes": 124,
+        "original_sha256": "8dbd1edcab7204a4f835dfcfe59a11eec2979c202fe74e0be33035273e7a343f",
+        "patched_sha256": "ef2ccca7f57b3353b587dafb84a8ccfe8a38c1975851377dceabdea8d3abc8ac"
+      },
+      "nil_encoding": "Swift.Optional<String>.none: x2=0 and x3=0; the existing query builder omits kSecAttrAccessGroup.",
+      "service_and_accessibility_preserved": true,
+      "credential_keys_preserved": true,
+      "security_api_interception": false,
+      "foreign_keychain_access_granted": false,
+      "provider_authentication_checks_bypassed": false
+    },
+    "signature": "unsigned; full nested-code signing and device provisioning required",
+    "adapter": "implemented; compiled; no device execution or posting test performed"
+  },
+  "probe_ipa_retained": false,
+  "signed": false,
+  "realmoji_adapter_revision": "Historical R4; this is a packaging probe only",
+  "device_runtime": "not tested",
+  "posting": "not tested"
+}

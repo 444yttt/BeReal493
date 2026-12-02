@@ -20,6 +20,22 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 TEAM = 'TEAM123456'
 DEVICE = 'SYNTHETIC-DEVICE-DO-NOT-INCLUDE-IN-OUTPUT'
+# Public callback declarations from the SHA-pinned original Info.plist. Keep the
+# expected contract separate from the verifier and signer implementation.
+ORIGINAL_URL_TYPES = [
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLSchemes': ['AlexisBarreyat.BeReal']},
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLName': 'Client',
+     'CFBundleURLSchemes': ['com.googleusercontent.apps.405768487586-nap65tg934t0v80gelj8jdl8kdv9vs2c']},
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLName': 'Client',
+     'CFBundleURLSchemes': ['com.googleusercontent.apps.257333950537-cqrogdpqfjop39resrqdok1am38uait3']},
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLSchemes': ['app-1-257333950537-ios-28c4df089ca92b89']},
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLName': 'firebase',
+     'CFBundleURLSchemes': ['alexisbarreyat.page.link']},
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLName': 'BeReal', 'CFBundleURLSchemes': ['bere.al']},
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLName': 'BeReal', 'CFBundleURLSchemes': ['bereal']},
+    {'CFBundleTypeRole': 'Editor', 'CFBundleURLName': 'AlexisBarreyat.BeReal',
+     'CFBundleURLSchemes': ['amzn-AlexisBarreyat.BeReal']},
+]
 
 
 class SignedDeliveryTest(unittest.TestCase):
@@ -69,6 +85,20 @@ class SignedDeliveryTest(unittest.TestCase):
                                     ORIGINAL_CONTEXT_SHA256=hashlib.sha256(cls.post_original_context).hexdigest(),
                                     PATCHED_CONTEXT_SHA256=hashlib.sha256(cls.post_patched_context).hexdigest())
         post_scope.start(); cls.addClassCleanup(post_scope.stop)
+        cls.music_original_context = bytearray(bytes.fromhex('1f2003d5') * 31)
+        cls.music_targets = tuple((1024 + offset - module.MUSIC_STORAGE_PATCH.FACTORY_CONTEXT_OFFSET,
+                                   expected, replacement, register)
+                                  for offset, expected, replacement, register in module.MUSIC_STORAGE_PATCH.PATCHES)
+        for offset, expected, _, _ in cls.music_targets:
+            cls.music_original_context[offset - 1024:offset - 1020] = expected
+        cls.music_patched_context = bytearray(cls.music_original_context)
+        for offset, _, replacement, _ in cls.music_targets:
+            cls.music_patched_context[offset - 1024:offset - 1020] = replacement
+        music_scope = patch.multiple(module.MUSIC_STORAGE_PATCH, FACTORY_CONTEXT_OFFSET=1024,
+                                     PATCHES=cls.music_targets,
+                                     ORIGINAL_CONTEXT_SHA256=hashlib.sha256(cls.music_original_context).hexdigest(),
+                                     PATCHED_CONTEXT_SHA256=hashlib.sha256(cls.music_patched_context).hexdigest())
+        music_scope.start(); cls.addClassCleanup(music_scope.stop)
         cls.payload, cls.profile_receipts = cls.make_payload()
 
     @classmethod
@@ -80,8 +110,12 @@ class SignedDeliveryTest(unittest.TestCase):
         for suffix in module.SUFFIXES:
             identifier = module.ROOT_ID + suffix
             bundle = 'Payload/BeReal.app' + ('' if not suffix else '/PlugIns/' + suffix[1:] + '.appex')
-            info = plistlib.dumps({'CFBundleIdentifier': identifier, 'CFBundleExecutable': 'Executable',
-                                   'CFBundleShortVersionString': '4.93.0', 'CFBundleVersion': '23026'})
+            info_values = {'CFBundleIdentifier': identifier, 'CFBundleExecutable': 'Executable',
+                           'CFBundleShortVersionString': '4.93.0', 'CFBundleVersion': '23026'}
+            if not suffix:
+                info_values['CFBundleURLTypes'] = ORIGINAL_URL_TYPES
+                info_values['NSAppleMusicUsageDescription'] = 'Synthetic music permission explanation.'
+            info = plistlib.dumps(info_values)
             resources = plistlib.dumps({'files': {}})
             entitlements = {'application-identifier': TEAM + '.' + (identifier if grant is None else grant),
                             'com.apple.developer.team-identifier': TEAM, 'get-task-allow': False,
@@ -137,7 +171,8 @@ class SignedDeliveryTest(unittest.TestCase):
         return struct.pack('>II', magic, len(data) + 8) + data
 
     @classmethod
-    def executable(cls, identifier, entitlements=None, info=None, resources=None, adapter=False, auth_context=None, post_context=None):
+    def executable(cls, identifier, entitlements=None, info=None, resources=None, adapter=False,
+                   auth_context=None, post_context=None, music_context=None):
         """Create a minimal ARM64 image with CMS-bound page and metadata hashes.
 
         The DER blob deliberately has no entitlement semantics: the verifier
@@ -159,6 +194,8 @@ class SignedDeliveryTest(unittest.TestCase):
             executable[512:512 + len(context)] = context
             storage_context = cls.post_patched_context if post_context is None else post_context
             executable[768:768 + len(storage_context)] = storage_context
+            music_storage_context = cls.music_patched_context if music_context is None else music_context
+            executable[1024:1024 + len(music_storage_context)] = music_storage_context
 
         def signature():
             ident = identifier.encode() + b'\0'
@@ -208,6 +245,8 @@ class SignedDeliveryTest(unittest.TestCase):
                    'input_sha256': module.ORIGINAL_SHA,
                    'auth_keychain_patch': module.AUTH_PATCH.public_receipt(),
                    'post_storage_keychain_patch': module.POST_STORAGE_PATCH.public_receipt(),
+                   'music_credentials_keychain_patch': module.MUSIC_STORAGE_PATCH.public_receipt(),
+                   'oauth_url_types_sha256': module.OAUTH_URL_TYPES_SHA256,
                    'bundle_identifier': module.ROOT_ID, 'distribution': 'IOS_APP_ADHOC',
                    'registered_device_count': 1, 'provisioned_bundle_count': 5,
                    'signature_verification': ('codesign deep strict passed; each app/extension matched '
@@ -228,6 +267,10 @@ class SignedDeliveryTest(unittest.TestCase):
         self.assertEqual(verified['bundle_count'], 5)
         self.assertTrue(verified['same_single_provisioned_device'])
         self.assertTrue(verified['cms_signature_and_code_page_hashes'])
+        self.assertEqual(verified['music_credentials_keychain_patch'], module.MUSIC_STORAGE_PATCH.public_receipt())
+        self.assertEqual(verified['oauth_url_types_sha256'],
+                         'ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153')
+        self.assertTrue(verified['apple_music_usage_description_present'])
         self.assertTrue(all(profile['xml_entitlements_match_concrete_profile'] for profile in verified['profiles']))
         self.assertNotIn(DEVICE, json.dumps(result))
         self.assertIn('not independently checked', result['limitations'][0])
@@ -248,14 +291,88 @@ class SignedDeliveryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'authentication storage patch'):
             module.verify(self.ipa, self.receipt)
 
-    def resign_root_factory(self, context=None, post_context=None):
+    def resign_root_factory(self, context=None, post_context=None, music_context=None, info=None):
         root = 'Payload/BeReal.app/'
         old = self.payload[root + 'Executable']
         records = module.verify_macho(old, self.root, {}, dt.datetime.now(dt.timezone.utc))
         entitlements = records[0]['xml_entitlements']
         return self.executable(module.ROOT_ID, entitlements,
-                               self.payload[root + 'Info.plist'], self.payload[root + '_CodeSignature/CodeResources'],
-                               adapter=True, auth_context=context, post_context=post_context)
+                               self.payload[root + 'Info.plist'] if info is None else info,
+                               self.payload[root + '_CodeSignature/CodeResources'],
+                               adapter=True, auth_context=context, post_context=post_context,
+                               music_context=music_context)
+
+    def test_missing_music_credentials_patch_receipt_is_rejected(self):
+        self.save_delivery()
+        receipt = json.loads(self.receipt.read_text())
+        receipt.pop('music_credentials_keychain_patch')
+        self.receipt.write_text(json.dumps(receipt))
+        with self.assertRaisesRegex(ValueError, 'music credentials storage patch'):
+            module.verify(self.ipa, self.receipt)
+
+    def test_validly_resigned_old_music_credentials_storage_is_rejected(self):
+        self.save_delivery(changed={'Payload/BeReal.app/Executable':
+                                   self.resign_root_factory(music_context=self.music_original_context)})
+        with self.assertRaisesRegex(ValueError, 'Music storage argument writer'):
+            module.verify(self.ipa, self.receipt)
+
+    def test_validly_resigned_partial_music_credentials_patch_is_rejected(self):
+        context = bytearray(self.music_patched_context)
+        offset, expected, _, _ = self.music_targets[0]
+        context[offset - 1024:offset - 1020] = expected
+        self.save_delivery(changed={'Payload/BeReal.app/Executable':
+                                   self.resign_root_factory(music_context=context)})
+        with self.assertRaisesRegex(ValueError, 'Music storage argument writer'):
+            module.verify(self.ipa, self.receipt)
+
+    def test_validly_resigned_music_credentials_context_mutation_is_rejected(self):
+        context = bytearray(self.music_patched_context); context[0] ^= 1
+        self.save_delivery(changed={'Payload/BeReal.app/Executable':
+                                   self.resign_root_factory(music_context=context)})
+        with self.assertRaisesRegex(ValueError, 'Music storage factory context'):
+            module.verify(self.ipa, self.receipt)
+
+    def test_original_oauth_url_contract_is_pinned_independently(self):
+        digest = hashlib.sha256(json.dumps(ORIGINAL_URL_TYPES, sort_keys=True,
+            separators=(',', ':'), ensure_ascii=True).encode('ascii')).hexdigest()
+        self.assertEqual(digest, 'ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153')
+        self.assertEqual(module.OAUTH_URL_TYPES_SHA256, digest)
+
+    def test_missing_or_wrong_oauth_receipt_is_rejected(self):
+        for value in (None, '0' * 64):
+            self.save_delivery()
+            receipt = json.loads(self.receipt.read_text())
+            if value is None:
+                receipt.pop('oauth_url_types_sha256')
+            else:
+                receipt['oauth_url_types_sha256'] = value
+            self.receipt.write_text(json.dumps(receipt))
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'CI receipt OAuth URL types'):
+                module.verify(self.ipa, self.receipt)
+
+    def test_validly_resigned_changed_oauth_scheme_is_rejected(self):
+        root = 'Payload/BeReal.app/'
+        info = plistlib.loads(self.payload[root + 'Info.plist'])
+        info['CFBundleURLTypes'][0]['CFBundleURLSchemes'] = [module.ROOT_ID]
+        changed_info = plistlib.dumps(info)
+        changed_main = self.resign_root_factory(info=changed_info)
+        # Prove this negative fixture is validly signed with its changed Info
+        # slot; rejection must come from the original callback contract.
+        module.verify_macho(changed_main, self.root, {}, dt.datetime.now(dt.timezone.utc),
+                            external_slots={1: changed_info, 3: self.payload[root + '_CodeSignature/CodeResources']})
+        self.save_delivery(changed={root + 'Info.plist': changed_info, root + 'Executable': changed_main})
+        with self.assertRaisesRegex(ValueError, 'Root OAuth URL types differ'):
+            module.verify(self.ipa, self.receipt)
+
+    def test_validly_resigned_missing_music_privacy_usage_is_rejected(self):
+        root = 'Payload/BeReal.app/'
+        info = plistlib.loads(self.payload[root + 'Info.plist'])
+        info.pop('NSAppleMusicUsageDescription')
+        changed_info = plistlib.dumps(info)
+        changed_main = self.resign_root_factory(info=changed_info)
+        self.save_delivery(changed={root + 'Info.plist': changed_info, root + 'Executable': changed_main})
+        with self.assertRaisesRegex(ValueError, 'Apple Music privacy usage description'):
+            module.verify(self.ipa, self.receipt)
 
     def test_missing_post_storage_patch_receipt_is_rejected(self):
         self.save_delivery()

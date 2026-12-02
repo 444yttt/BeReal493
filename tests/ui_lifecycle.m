@@ -42,6 +42,30 @@ static NSString *const BRFixtureSuite = @"bereal493-real-uikit-lifecycle-v1";
 @implementation BRFixtureResult
 @end
 
+// Exercise the actual getter replacement without an AVCapturePhoto instance or
+// camera. Only this synthetic object's typed file-data method is intercepted.
+@interface BRFixturePhoto : NSObject
+- (NSData *)fileDataRepresentation;
+@end
+@implementation BRFixturePhoto
+- (NSData *)fileDataRepresentation { return [@"unmodified-camera-data" dataUsingEncoding:NSUTF8StringEncoding]; }
+@end
+
+@interface BRFixtureSettings : NSObject
+@property(nonatomic) int64_t uniqueID;
+@end
+@implementation BRFixtureSettings
+@end
+
+static Class BRFixtureNamedClass(const char *name) {
+    Class cls = objc_lookUpClass(name);
+    if (!cls) {
+        cls = objc_allocateClassPair(NSObject.class, name, 0);
+        if (cls) objc_registerClassPair(cls);
+    }
+    return cls;
+}
+
 @interface BRUIFixture : NSObject
 @property(nonatomic, strong) UIWindowScene *scene;
 @property(nonatomic, strong) UIWindow *firstWindow;
@@ -119,11 +143,61 @@ static NSString *const BRFixtureSuite = @"bereal493-real-uikit-lifecycle-v1";
     self.nonce = NSProcessInfo.processInfo.environment[@"BRUI_TEST_NONCE"];
     CHECK(self.nonce.length == 32, @"host_nonce_present");
     BRState = [BRPairState new];
+    BRRealMojiSelection = [BRRealMojiState new];
+    BRHookLock = [NSObject new];
+    BRHookedDelegates = [NSMutableSet new];
+    BRHookedPhotos = [NSMutableSet new];
+    [self captureReplacementChecks];
+    if (self.finished) return;
     [UIView setAnimationsEnabled:NO];
     self.ui = [BRFixtureUI new];
     [self.ui start];
     [self.ui attach];
     [self wait:@"initial_overlay" until:^BOOL{ return [self visible]; } next:^{ [self windowChecks]; }];
+}
+- (void)captureReplacementChecks {
+    Class legacy = BRFixtureNamedClass("_TtC6BeRealP33_84DFB0679E5C00DEFAFF3F8011C1ABAB20PhotoCaptureDelegate");
+    Class simple = BRFixtureNamedClass("_TtC19RealMojiCaptureData12SimpleCamera");
+    CHECK(legacy && simple && BRKnownRealMojiDelegate(legacy) && BRKnownRealMojiDelegate(simple)
+          && !BRKnownPostDelegate(legacy) && !BRKnownPostDelegate(simple), @"realmoji_exact_delegate_class_gate");
+    CHECK(!BRKnownRealMojiDelegate(NSObject.class) && !BRKnownRealMojiDelegate(BRFixturePhoto.class),
+          @"realmoji_rejects_unrelated_delegate");
+    CHECK(BRLegacyRealMojiDelegate(legacy) && !BRLegacyRealMojiDelegate(simple), @"realmoji_legacy_orientation_scope");
+    CHECK(BRInstallPhotoGetter(BRFixturePhoto.class), @"realmoji_photo_getter_hook_installs");
+    NSData *selectedData = [@"first-selected-data" dataUsingEncoding:NSUTF8StringEncoding];
+    BRSelectedRealMoji *selection = [[BRSelectedRealMoji alloc] initWithData:selectedData expires:[NSDate dateWithTimeIntervalSinceNow:180]];
+    [BRRealMojiSelection arm:selection];
+    BRReplacement *replacement = [BRReplacement new];
+    replacement.realMoji = [BRRealMojiSelection claimAt:NSDate.date]; replacement.data = selectedData;
+    BRFixturePhoto *photo = [BRFixturePhoto new];
+    objc_setAssociatedObject(photo, BRReplacementKey, replacement, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    CHECK([[photo fileDataRepresentation] isEqual:selectedData] && [[photo fileDataRepresentation] isEqual:selectedData]
+          && replacement.delivered && [BRRealMojiSelection currentAt:NSDate.date] == nil,
+          @"realmoji_photo_getter_repeat_data");
+    BRSelectedRealMoji *newSelection = [[BRSelectedRealMoji alloc] initWithData:[@"next-selected-data" dataUsingEncoding:NSUTF8StringEncoding]
+                                                                       expires:[NSDate dateWithTimeIntervalSinceNow:180]];
+    [BRRealMojiSelection arm:newSelection];
+    CHECK([[photo fileDataRepresentation] isEqual:selectedData] && [BRRealMojiSelection currentAt:NSDate.date] == newSelection,
+          @"realmoji_old_getter_preserves_new_selection");
+    CHECK([[[BRFixturePhoto new] fileDataRepresentation] isEqual:[@"unmodified-camera-data" dataUsingEncoding:NSUTF8StringEncoding]],
+          @"unrelated_photo_getter_uses_original");
+    // These method-compatible test doubles never start a native camera. A
+    // claimed capture has its own pending deadline after the arm has expired.
+    NSObject *output = [NSObject new];
+    BRFixtureSettings *firstSettings = [BRFixtureSettings new]; firstSettings.uniqueID = 101;
+    BRFixtureSettings *secondSettings = [BRFixtureSettings new]; secondSettings.uniqueID = 102;
+    BRReplacement *firstCapture = [BRReplacement new];
+    firstCapture.realMoji = [[BRSelectedRealMoji alloc] initWithData:selectedData expires:[NSDate dateWithTimeIntervalSinceNow:-1]];
+    firstCapture.data = selectedData;
+    BRReplacement *secondCapture = [BRReplacement new]; secondCapture.realMoji = newSelection; secondCapture.data = newSelection.data;
+    BRRememberCapture((AVCapturePhotoOutput *)output, (AVCapturePhotoSettings *)firstSettings, firstCapture);
+    BRRememberCapture((AVCapturePhotoOutput *)output, (AVCapturePhotoSettings *)secondSettings, secondCapture);
+    BRReplacement *firstTaken = BRTakeCapture((AVCapturePhotoOutput *)output, firstSettings.uniqueID);
+    CHECK(firstTaken == firstCapture && [firstTaken.data isEqual:selectedData]
+          && BRTakeCapture((AVCapturePhotoOutput *)output, firstSettings.uniqueID) == nil
+          && BRTakeCapture((AVCapturePhotoOutput *)output, secondSettings.uniqueID) == secondCapture,
+          @"realmoji_claimed_pending_survives_arm_deadline");
+    [BRRealMojiSelection clear]; [BRState clear];
 }
 - (void)windowChecks {
     UIWindow *overlay = self.ui.overlayWindow;
@@ -134,6 +208,18 @@ static NSString *const BRFixtureSuite = @"bereal493-real-uikit-lifecycle-v1";
     CHECK(hit == self.ui.button || [hit isDescendantOfView:self.ui.button], @"inside_button_hit");
     CGPoint outside = CGPointMake(CGRectGetMaxX(overlay.bounds) - 2, CGRectGetMaxY(overlay.bounds) - 2);
     CHECK([overlay hitTest:outside withEvent:nil] == nil, @"outside_button_passthrough");
+    // A UIKit-owned popup may be hosted outside the photo-button subtree.
+    // Exercise that hit-test contract with an actual owned view/button, without
+    // private menu APIs or claiming a real HID/context-menu action was tested.
+    UIView *menuContent = [[UIView alloc] initWithFrame:CGRectMake(20, 110, 140, 80)];
+    UIButton *menuAction = [UIButton buttonWithType:UIButtonTypeSystem];
+    menuAction.frame = CGRectMake(10, 10, 120, 44);
+    [menuAction setTitle:@"Fixture menu action" forState:UIControlStateNormal];
+    [menuContent addSubview:menuAction]; [overlay.rootViewController.view addSubview:menuContent];
+    CGPoint menuPoint = [menuAction convertPoint:CGPointMake(60, 22) toView:overlay];
+    UIView *menuHit = [overlay hitTest:menuPoint withEvent:nil];
+    CHECK(menuHit == menuAction || [menuHit isDescendantOfView:menuAction], @"owned_menu_content_hit");
+    [menuContent removeFromSuperview];
     UIView *cover = [[UIView alloc] initWithFrame:self.firstWindow.bounds]; cover.backgroundColor = UIColor.redColor;
     [self.firstWindow addSubview:cover]; [self.firstWindow bringSubviewToFront:cover];
     CHECK([self visible] && overlay.windowLevel > self.firstWindow.windowLevel
@@ -291,12 +377,145 @@ static NSString *const BRFixtureSuite = @"bereal493-real-uikit-lifecycle-v1";
                           use ? @"assignment_use_recovers" : @"assignment_cancel_recovers");
                     if (use) {
                         CHECK([BRState currentAt:NSDate.date] != nil, @"assignment_use_arms_pair");
-                        [self requestBackground];
+                        [self realMojiModeChecks];
                     } else {
                         CHECK([BRState currentAt:NSDate.date] == nil, @"assignment_cancel_does_not_arm_pair");
                         [self assignment:YES];
                     }
                 }];
+            }];
+        }];
+    }];
+}
+- (void)realMojiModeChecks {
+    NSArray<UIMenuElement *> *items = self.ui.button.menu.children;
+    CHECK(items.count == 3 && self.ui.button.showsMenuAsPrimaryAction
+          && [items[0].title isEqualToString:@"投稿用：写真2枚"]
+          && [items[1].title isEqualToString:@"RealMoji用：写真1枚"]
+          && [items[2].title isEqualToString:@"選択を解除"], @"selection_menu_three_modes");
+    [self realMojiPickerCancel];
+}
+- (void)withRealMojiPicker:(void (^)(PHPickerViewController *))next {
+    [self.ui openRealMoji];
+    [self wait:@"realmoji_picker_presented" until:^BOOL{
+        return self.ui.picker.presentingViewController != nil && !self.ui.picker.isBeingPresented && !self.ui.picker.isBeingDismissed;
+    } next:^{
+        CHECK(self.ui.busy && ![self visible], @"realmoji_picker_hides_overlay");
+        CHECK(self.ui.selectionKind == BRSelectionRealMoji && self.ui.picker.configuration.selectionLimit == 1,
+              @"realmoji_picker_single_selection");
+        next(self.ui.picker);
+    }];
+}
+- (void)realMojiPickerCancel {
+    [self withRealMojiPicker:^(PHPickerViewController *picker) {
+        [self.ui picker:picker didFinishPicking:@[]];
+        [self wait:@"realmoji_picker_cancel" until:^BOOL{ return !self.ui.busy && [self visible]; } next:^{
+            CHECK(!self.ui.picker && !self.ui.assignment && [BRState currentAt:NSDate.date] == nil
+                  && [BRRealMojiSelection currentAt:NSDate.date] == nil, @"realmoji_picker_cancel_arms_neither");
+            [self realMojiLoadingCancel];
+        }];
+    }];
+}
+- (void)realMojiLoadingCancel {
+    [self withRealMojiPicker:^(PHPickerViewController *picker) {
+        BRFixtureProvider *old = [BRFixtureProvider new];
+        [self.ui picker:picker didFinishPicking:[self results:@[old]]];
+        [self wait:@"realmoji_loading_visible" until:^BOOL{ return old.held && self.ui.pendingLoads.count > 0 && [self visible]; } next:^{
+            CHECK(!self.ui.button.showsMenuAsPrimaryAction && self.ui.loadingDeadline != nil,
+                  @"realmoji_loading_primary_action_is_cancel");
+            NSUInteger generation = self.ui.selectionGeneration;
+            [self.ui open]; // The visible loading button cancels before switching mode.
+            CHECK(!self.ui.busy && self.ui.selectionGeneration != generation && self.ui.button.showsMenuAsPrimaryAction,
+                  @"realmoji_loading_cancel_resets_generation");
+            [self.ui open];
+            [self wait:@"post_picker_after_realmoji_load" until:^BOOL{
+                return self.ui.picker.presentingViewController != nil && !self.ui.picker.isBeingPresented;
+            } next:^{
+                PHPickerViewController *currentPicker = self.ui.picker;
+                CHECK(self.ui.selectionKind == BRSelectionPostPair && currentPicker.configuration.selectionLimit == 2,
+                      @"post_pair_picker_after_realmoji_cancel");
+                [old complete:[self image]];
+                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 100 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+                    CHECK(self.ui.picker == currentPicker && !self.ui.assignment && self.ui.selectionKind == BRSelectionPostPair
+                          && [BRRealMojiSelection currentAt:NSDate.date] == nil && [BRState currentAt:NSDate.date] == nil,
+                          @"realmoji_late_load_cannot_arm_pair");
+                    [self.ui picker:currentPicker didFinishPicking:@[]];
+                    [self wait:@"post_picker_after_realmoji_cancelled" until:^BOOL{ return !self.ui.busy && [self visible]; } next:^{
+                        CHECK([BRState currentAt:NSDate.date] == nil && [BRRealMojiSelection currentAt:NSDate.date] == nil,
+                              @"realmoji_late_load_cancel_arms_neither");
+                        [self realMojiAssignment:NO];
+                    }];
+                });
+            }];
+        }];
+    }];
+}
+- (void)realMojiAssignment:(BOOL)use {
+    [self withRealMojiPicker:^(PHPickerViewController *picker) {
+        BRFixtureProvider *one = [BRFixtureProvider new];
+        [self.ui picker:picker didFinishPicking:[self results:@[one]]];
+        [self wait:@"realmoji_preview_load" until:^BOOL{ return one.held != nil; } next:^{
+            [one complete:[self image]];
+            [self wait:@"realmoji_preview_presented" until:^BOOL{
+                return self.ui.assignment.presentingViewController != nil && !self.ui.assignment.isBeingPresented;
+            } next:^{
+                CHECK(self.ui.assignment.selectionKind == BRSelectionRealMoji && self.ui.assignment.images.count == 1
+                      && self.ui.assignment.backView != nil && self.ui.assignment.frontView == nil
+                      && self.ui.loadingDeadline == nil && self.ui.busy && ![self visible], @"realmoji_preview_one_image");
+                if (use) [self.ui.assignment use]; else [self.ui.assignment cancel];
+                [self wait:@"realmoji_preview_dismissed" until:^BOOL{ return !self.ui.busy && [self visible]; } next:^{
+                    CHECK(!self.ui.assignment && !self.ui.picker, @"realmoji_preview_dismiss_recovers");
+                    if (use) {
+                        BRSelectedRealMoji *selected = [BRRealMojiSelection currentAt:NSDate.date];
+                        CHECK(selected != nil && [UIImage imageWithData:selected.data] != nil
+                              && [BRState currentAt:NSDate.date] == nil, @"realmoji_preview_use_arms_single_only");
+                        NSData *data = [@"pair" dataUsingEncoding:NSUTF8StringEncoding];
+                        [BRState arm:[[BRSelectedPair alloc] initWithBack:data front:data expires:[NSDate dateWithTimeIntervalSinceNow:180]]];
+                        [self.ui clearSelection];
+                        CHECK([BRState currentAt:NSDate.date] == nil && [BRRealMojiSelection currentAt:NSDate.date] == nil
+                              && !self.ui.busy && self.ui.button.showsMenuAsPrimaryAction, @"clear_selection_clears_both_modes");
+                        [self pairLoadingCannotArmRealMoji];
+                    } else {
+                        CHECK([BRState currentAt:NSDate.date] == nil && [BRRealMojiSelection currentAt:NSDate.date] == nil,
+                              @"realmoji_preview_cancel_arms_neither");
+                        [self realMojiAssignment:YES];
+                    }
+                }];
+            }];
+        }];
+    }];
+}
+- (void)pairLoadingCannotArmRealMoji {
+    [self.ui open];
+    [self wait:@"pair_loading_isolation_picker" until:^BOOL{
+        return self.ui.picker.presentingViewController != nil && !self.ui.picker.isBeingPresented;
+    } next:^{
+        BRFixtureProvider *one = [BRFixtureProvider new], *two = [BRFixtureProvider new];
+        [self.ui picker:self.ui.picker didFinishPicking:[self results:@[one,two]]];
+        [self wait:@"pair_loading_isolation_started" until:^BOOL{ return one.held && two.held && [self visible]; } next:^{
+            NSUInteger generation = self.ui.selectionGeneration;
+            [self.ui openRealMoji];
+            CHECK(!self.ui.busy && self.ui.selectionGeneration != generation && self.ui.button.showsMenuAsPrimaryAction,
+                  @"pair_loading_cancel_restores_menu");
+            [self.ui openRealMoji];
+            [self wait:@"realmoji_picker_after_pair_load" until:^BOOL{
+                return self.ui.picker.presentingViewController != nil && !self.ui.picker.isBeingPresented;
+            } next:^{
+                PHPickerViewController *currentPicker = self.ui.picker;
+                CHECK(self.ui.selectionKind == BRSelectionRealMoji && currentPicker.configuration.selectionLimit == 1,
+                      @"realmoji_picker_after_pair_cancel");
+                [one complete:[self image]]; [two complete:[self image]];
+                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 100 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+                    CHECK(self.ui.picker == currentPicker && !self.ui.assignment && self.ui.selectionKind == BRSelectionRealMoji
+                          && [BRState currentAt:NSDate.date] == nil && [BRRealMojiSelection currentAt:NSDate.date] == nil,
+                          @"pair_late_load_cannot_arm_realmoji");
+                    [self.ui picker:currentPicker didFinishPicking:@[]];
+                    [self wait:@"realmoji_after_pair_cancelled" until:^BOOL{ return !self.ui.busy && [self visible]; } next:^{
+                        CHECK([BRState currentAt:NSDate.date] == nil && [BRRealMojiSelection currentAt:NSDate.date] == nil,
+                              @"pair_to_realmoji_cancel_arms_neither");
+                        [self requestBackground];
+                    }];
+                });
             }];
         }];
     }];

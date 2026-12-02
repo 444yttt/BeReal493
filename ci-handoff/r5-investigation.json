@@ -1,0 +1,33 @@
+{
+  "recorded_date": "2026-12-02",
+  "status": "implemented_local_python_pass; native_ci_signing_delivery_pending",
+  "base_commit": "4e3c58e7c09044f08f19cfa9de311a283cb51f79",
+  "original_input_sha256": "e7d77665740c61f2b0d6eae21cb6052acd2add364db3f6b5fc9ef9198ac31cbc",
+  "input_source_commit": "1f749cd1b2433d2a32694d5c91849d22f84f429f",
+  "local_python": {
+    "ran": 151,
+    "skipped": 0,
+    "status": "passed"
+  },
+  "uikit_expected": {
+    "assertions": 71,
+    "unique_checks": 55,
+    "executed": false
+  },
+  "spotify_storage_native_checks": 64,
+  "apple_music_native_checks": 20,
+  "realmoji_native_checks": 65,
+  "music_patch_instruction_spans": 2,
+  "all_main_patch_instruction_spans": 6,
+  "combined_preinjection_main_sha256": "365ae1b88777e4fa800463a63e2cd128b3129b39ef5f98c1b5c02f5e2c04df75",
+  "oauth_url_types_sha256": "ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153",
+  "music_provider_user_clarification": "pending",
+  "realmoji_scope": "one-photo library selection used by next matched native capture",
+  "apple_music_app_service_state": "not established",
+  "apple_resources_changed": false,
+  "signed_r5_ipa_created": false,
+  "live_post_performed": false,
+  "device_installation": "not tested",
+  "posting": "not tested",
+  "current_verified_r4_url": "https://bereal493-apple-auth.a-yt.chatgpt.site/?v=c1759fc9853f"
+}

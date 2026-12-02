@@ -1,5 +1,7 @@
 # BeReal 4.93.0 camera-roll adapter
 
+R5 is in development: scoped music-credential persistence repair, preserved OAuth callbacks and one-photo RealMoji capture replacement. Local Python checks passed; native/Simulator/signing/delivery gates are pending. The R4 link below remains the current verified delivery.
+
 The adapter replaces capture images with two user-selected camera-roll photos. Current R4 repairs native post-allowance storage for the re-signed app, addressing the reported missing additional-post plus control. R4 is signed, formally independently verified and fully verified over owner-private HTTPS. [Download R4](https://bereal493-apple-auth.a-yt.chatgpt.site/?v=c1759fc9853f). Real-device behavior remains unverified.
 
 ## Current delivery status

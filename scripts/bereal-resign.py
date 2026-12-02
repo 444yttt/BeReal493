@@ -34,12 +34,39 @@ INPUT_SOURCE_COMMIT = '1f749cd1b2433d2a32694d5c91849d22f84f429f'
 SOURCE_COMMIT = '0e1f94e1f7bbf5bf05d5fe1f1197d382acdc1a6b'
 ROOT_ID = 'com.ayato.bereal493'
 PREFIX = 'AlexisBarreyat.BeReal'
+OAUTH_URL_TYPES_SHA256 = 'ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153'
 SAFE_SUFFIXES = ('', '.iMessageExtension', '.RealMojiNotificationContentExtension', '.NotificationServiceExtension', '.Widgets')
 # Exact direct-download hosts; the encrypted URL may narrow this set further.
 URL_INPUT_ALLOWED_HOSTS = ('cvws.icloud-content.com', '*.icloud-content.com')
 URL_INPUT_HMAC_DOMAIN = b'BeReal493EncryptedURLInputV2'
 
 helper = None
+
+
+def verify_root_integration_info(info):
+    digest = hashlib.sha256(json.dumps(info.get('CFBundleURLTypes'), sort_keys=True,
+                                      separators=(',', ':'), ensure_ascii=True).encode('ascii')).hexdigest()
+    if digest != OAUTH_URL_TYPES_SHA256:
+        raise RuntimeError('Root OAuth URL types differ from the verified original')
+    description = info.get('NSAppleMusicUsageDescription')
+    if not isinstance(description, str) or not description.strip():
+        raise RuntimeError('Apple Music usage description is missing')
+    return digest
+
+
+def remap_containing_app_references(value, mappings):
+    """Remap containing-app fields without rewriting OAuth schemes or URLs."""
+    if isinstance(value, dict):
+        return {
+            key: (mappings.get(item, item)
+                  if key in ('WKAppBundleIdentifier', 'WKCompanionAppBundleIdentifier')
+                  and isinstance(item, str)
+                  else remap_containing_app_references(item, mappings))
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [remap_containing_app_references(item, mappings) for item in value]
+    return value
 
 
 def configure_openssl():
@@ -735,7 +762,7 @@ def build_adapter(root, original):
     source = source_root / ('BeReal493-' + SOURCE_COMMIT)
     sdk = run(['xcrun', '--sdk', 'iphoneos', '--show-sdk-path']).decode().strip()
     library = root / 'CameraRollAdapter.dylib'
-    run(['xcrun', '--sdk', 'iphoneos', 'clang', '-dynamiclib', '-arch', 'arm64', '-isysroot', sdk, '-miphoneos-version-min=17.0', '-fobjc-arc', '-fmodules', '-O2', '-framework', 'UIKit', '-framework', 'PhotosUI', '-framework', 'AVFoundation', '-framework', 'CoreGraphics', '-install_name', '@executable_path/Frameworks/CameraRollAdapter.dylib', str(source / 'CameraRollAdapter.m'), str(source / 'BRPairState.m'), '-o', str(library)])
+    run(['xcrun', '--sdk', 'iphoneos', 'clang', '-dynamiclib', '-arch', 'arm64', '-isysroot', sdk, '-miphoneos-version-min=17.0', '-fobjc-arc', '-fmodules', '-O2', '-framework', 'UIKit', '-framework', 'PhotosUI', '-framework', 'AVFoundation', '-framework', 'CoreGraphics', '-install_name', '@executable_path/Frameworks/CameraRollAdapter.dylib', str(source / 'CameraRollAdapter.m'), str(source / 'BRPairState.m'), str(source / 'BRRealMojiState.m'), '-o', str(library)])
     unsigned = root / 'unsigned.ipa'
     packaging = json.loads(run([sys.executable, str(source / 'scripts/package_ipa.py'), str(original), str(library), str(unsigned)]))
     payload = root / 'payload'; extract(unsigned, payload)
@@ -749,7 +776,13 @@ def build_adapter(root, original):
     if packaging.get('post_storage_keychain_patch') != storage_contract.public_receipt():
         raise RuntimeError('Packaged post storage patch differs from the pinned contract')
     storage_contract.verify_patched_main((payload / 'Payload/BeReal.app/BeReal').read_bytes())
-    return payload, contract.public_receipt(), storage_contract.public_receipt()
+    music_spec = importlib.util.spec_from_file_location('built_music_storage_patch', source / 'scripts/music_storage_patch.py')
+    music_contract = importlib.util.module_from_spec(music_spec); music_spec.loader.exec_module(music_contract)
+    if packaging.get('music_credentials_keychain_patch') != music_contract.public_receipt():
+        raise RuntimeError('Packaged music credential storage patch differs from the pinned contract')
+    music_contract.verify_patched_main((payload / 'Payload/BeReal.app/BeReal').read_bytes())
+    verify_root_integration_info(plistlib.loads((payload / 'Payload/BeReal.app/Info.plist').read_bytes()))
+    return payload, contract.public_receipt(), storage_contract.public_receipt(), music_contract.public_receipt()
 
 
 def encrypt_delivery(root, files, output):
@@ -764,7 +797,7 @@ def prepare_input(root, original, der):
     # Persist the recovered input before compilation, so a toolchain failure
     # cannot force another download from an expiring access URL.
     encrypt_persistent_input(root, original, der)
-    payload, auth_patch_receipt, post_storage_patch_receipt = build_adapter(root, original)
+    payload, auth_patch_receipt, post_storage_patch_receipt, music_patch_receipt = build_adapter(root, original)
     unsigned = root / 'unsigned.ipa'
     unsigned.rename(root / 'BeReal493-CameraRoll-UNSIGNED.ipa')
     unsigned = root / 'BeReal493-CameraRoll-UNSIGNED.ipa'
@@ -775,6 +808,8 @@ def prepare_input(root, original, der):
                     'source_commit': SOURCE_COMMIT,
                     'auth_keychain_patch': auth_patch_receipt,
                     'post_storage_keychain_patch': post_storage_patch_receipt,
+                    'music_credentials_keychain_patch': music_patch_receipt,
+                    'oauth_url_types_sha256': OAUTH_URL_TYPES_SHA256,
                     'certificate_sha256': hashlib.sha256(der).hexdigest(),
                     'adapter': 'implemented; rebuilt from pinned source; not device tested',
                     'archive_inspection': inspection, 'signature': 'unsigned',
@@ -842,7 +877,7 @@ def main(argv=None):
         if options.prepare_input:
             prepare_input(root, original, der)
             return
-        payload, auth_patch_receipt, post_storage_patch_receipt = build_adapter(root, original)
+        payload, auth_patch_receipt, post_storage_patch_receipt, music_patch_receipt = build_adapter(root, original)
         app = payload / 'Payload/BeReal.app'
         bundles = [app] + sorted((app / 'PlugIns').glob('*.appex'))
         mappings = {}; targets = []
@@ -866,11 +901,9 @@ def main(argv=None):
             mappings[old] = identifier
         if expected_identifiers: raise RuntimeError('Expected the root app and all four extensions')
         # Change only explicit containing-app references, preserving OAuth URL schemes.
-        def remap(value):
-            if isinstance(value, dict): return {k: remap(v) if k in ('WKAppBundleIdentifier', 'WKCompanionAppBundleIdentifier') or isinstance(v, (dict, list)) else v for k,v in value.items()}
-            if isinstance(value, list): return [remap(v) for v in value]
-            return mappings.get(value, value) if isinstance(value, str) else value
-        for bundle, info, profile, ent in targets: (bundle / 'Info.plist').write_bytes(plistlib.dumps(remap(info)))
+        for bundle, info, profile, ent in targets:
+            (bundle / 'Info.plist').write_bytes(plistlib.dumps(remap_containing_app_references(info, mappings)))
+        oauth_hash = verify_root_integration_info(plistlib.loads((app / 'Info.plist').read_bytes()))
         print('Prepared matching Ad Hoc profiles for the root app and four extensions.')
         keychain = root / 'signing.keychain-db'; password = secrets.token_urlsafe(32)
         fingerprint = hashlib.sha1(der).hexdigest().upper()
@@ -905,6 +938,8 @@ def main(argv=None):
         verification = {'file':ipa.name,'sha256':digest,'source_commit':SOURCE_COMMIT,'input_source_commit':INPUT_SOURCE_COMMIT,'input_sha256':ORIGINAL_SHA,'bundle_identifier':ROOT_ID,'distribution':'IOS_APP_ADHOC','registered_device_count':1,'provisioned_bundle_count':len(targets),'distinct_profile_count':len({profile['UUID'] for bundle,info,profile,ent in targets}),'profile_selection':'existing_wildcard_read_only' if existing_profile else 'exact_scoped_profiles','signed_macho_count':macho_count,'certificate_sha256':hashlib.sha256(der).hexdigest(),'input_recipient_certificate_sha256':hashlib.sha256(input_recipient_der).hexdigest(),'profiles':[public_profile_receipt(info['CFBundleIdentifier'],profile,der,bool(existing_profile)) for bundle,info,profile,ent in targets],'signature_verification':'codesign deep strict passed; each app/extension matched concrete profile entitlements and the approved certificate','device_installation':'not tested','posting':'not tested'}
         verification['auth_keychain_patch'] = auth_patch_receipt
         verification['post_storage_keychain_patch'] = post_storage_patch_receipt
+        verification['music_credentials_keychain_patch'] = music_patch_receipt
+        verification['oauth_url_types_sha256'] = oauth_hash
         receipt = private(root / 'verification.json', (json.dumps(verification,indent=2)+'\n').encode())
         encrypt_delivery(root, [ipa, receipt], Path('bereal-output/BeReal493-signed-delivery.cms'))
         print('Signed IPA verified and encrypted for the recipient. SHA256: ' + digest)

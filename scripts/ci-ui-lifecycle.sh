@@ -134,6 +134,7 @@ command(['xcrun', '--sdk', 'iphonesimulator', 'clang',
          '-fobjc-arc', '-fmodules', '-O0', '-framework', 'UIKit',
          '-framework', 'PhotosUI', '-framework', 'AVFoundation', '-framework', 'CoreGraphics',
          str(repository / 'tests/ui_lifecycle.m'), str(repository / 'BRPairState.m'),
+         str(repository / 'BRRealMojiState.m'),
          '-o', str(app / 'BeRealUIFixture')], timeout=180)
 command(['codesign', '--force', '--sign', '-', '--timestamp=none', str(app)])
 simctl('install', udid, str(app), timeout=120)
@@ -150,6 +151,7 @@ while time.monotonic() < deadline:
         result = json.loads(result_path.read_text())
         required = {
             'visible_non_key_overlay', 'inside_button_hit', 'outside_button_passthrough',
+            'owned_menu_content_hit',
             'app_subview_cannot_cover_overlay', 'same_window_relayout', 'safe_area_relayout',
             'key_window_switch', 'single_visible_overlay', 'root_controller_replacement',
             'detached_presenter_recovers', 'nil_presenter_recovers', 'busy_key_window_switch_recovers',
@@ -159,12 +161,38 @@ while time.monotonic() < deadline:
             'assignment_use_recovers', 'real_background_observed', 'real_resume_recovers',
             'host_nonce_present', 'owned_picker_hides_overlay', 'owned_assignment_hides_overlay',
             'loading_cancel_resets_busy', 'assignment_cancel_does_not_arm_pair', 'assignment_use_arms_pair',
+            'realmoji_exact_delegate_class_gate', 'realmoji_rejects_unrelated_delegate',
+            'realmoji_legacy_orientation_scope', 'realmoji_photo_getter_hook_installs',
+            'realmoji_photo_getter_repeat_data', 'realmoji_old_getter_preserves_new_selection',
+            'unrelated_photo_getter_uses_original', 'selection_menu_three_modes',
+            'realmoji_claimed_pending_survives_arm_deadline',
+            'realmoji_picker_hides_overlay', 'realmoji_picker_single_selection',
+            'realmoji_picker_cancel_arms_neither', 'realmoji_loading_primary_action_is_cancel',
+            'realmoji_loading_cancel_resets_generation', 'post_pair_picker_after_realmoji_cancel',
+            'realmoji_late_load_cannot_arm_pair', 'realmoji_late_load_cancel_arms_neither',
+            'realmoji_preview_one_image', 'realmoji_preview_dismiss_recovers',
+            'realmoji_preview_cancel_arms_neither', 'realmoji_preview_use_arms_single_only',
+            'clear_selection_clears_both_modes', 'pair_loading_cancel_restores_menu',
+            'realmoji_picker_after_pair_cancel', 'pair_late_load_cannot_arm_realmoji',
+            'pair_to_realmoji_cancel_arms_neither',
         }
         checks = result.get('checks', [])
         names = {item.get('name') for item in checks if item.get('passed') is True}
+        # Verify dynamic branch multiplicities as well as the complete check set.
+        # This keeps the historical 36 assertions/28 names and adds R5's 35/27.
+        from collections import Counter
+        expected_counts = Counter({name: 1 for name in required})
+        expected_counts.update({
+            'owned_picker_hides_overlay': 6, 'owned_assignment_hides_overlay': 1,
+            'assignment_has_no_loading_deadline': 1,
+            'realmoji_picker_hides_overlay': 3, 'realmoji_picker_single_selection': 3,
+            'realmoji_preview_one_image': 1, 'realmoji_preview_dismiss_recovers': 1,
+        })
+        actual_counts = Counter(item.get('name') for item in checks)
         valid = (result.get('suite') == 'bereal493-real-uikit-lifecycle-v1'
                  and result.get('nonce') == nonce and result.get('passed') is True
                  and names == required and all(item.get('passed') is True for item in checks)
+                 and actual_counts == expected_counts and len(checks) == 71
                  and switched)
         (output / 'ui-lifecycle-result.json').write_text(json.dumps(result, indent=2) + '\n')
         if not valid:

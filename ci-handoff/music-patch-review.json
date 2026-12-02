@@ -1,0 +1,52 @@
+{
+  "review": "passed",
+  "source_files": [
+    {
+      "path": "scripts/music_storage_patch.py",
+      "sha256": "dbcb44a6eec4447688be81c0aa6c18e049e5c9373e93c670507842502747d913"
+    },
+    {
+      "path": "tests/test_music_storage_patch.py",
+      "sha256": "b9fa168c8b0f1503b787f23541de9b5551566184dd2060669558db6df47c070d"
+    }
+  ],
+  "exact_original_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+  "post_patched_input_sha256": "3e30150364fd1e128a27b22b189950d7e859e8549210338b70e10dae108e6ed0",
+  "combined_patched_main_sha256": "365ae1b88777e4fa800463a63e2cd128b3129b39ef5f98c1b5c02f5e2c04df75",
+  "complete_factory_bytes_verified": 124,
+  "patch_instruction_count": 2,
+  "patch_span_bytes": 8,
+  "decoded_instructions": [
+    {
+      "offset": "0x93c1e4",
+      "instruction": "mov x2, #0"
+    },
+    {
+      "offset": "0x93c1f0",
+      "instruction": "mov x3, #0"
+    }
+  ],
+  "all_other_bytes_unchanged": true,
+  "prior_auth_and_post_factories_preserved": true,
+  "signedR4_rejections": [
+    {
+      "check": "signedR4patch",
+      "result": "rejected",
+      "reason": "Music storage input SHA256 differs from the pinned main after authentication and post-storage patches"
+    },
+    {
+      "check": "signedR4verify",
+      "result": "rejected",
+      "reason": "Music storage argument writer differs from its pinned bytes"
+    }
+  ],
+  "fresh_independent_receipts": true,
+  "scope": "Independent code/static input verification; device/provider authentication not tested.",
+  "focused_tests": {
+    "ran": 12,
+    "passed": 12,
+    "skipped": 0,
+    "exact_original_enabled": true,
+    "command": "BEREAL493_ORIGINAL_MAIN=/workspace/bonus-analysis/BeReal python3 -m unittest discover -s tests -p test_music_storage_patch.py -v"
+  }
+}

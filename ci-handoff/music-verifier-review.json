@@ -1,0 +1,34 @@
+{
+  "status": "passed_independent_music_verifier_review",
+  "reviewed_at": "2026-12-02T13:44:14.468879+00:00",
+  "base_commit": "4e3c58e7c09044f08f19cfa9de311a283cb51f79",
+  "files": [
+    {
+      "path": "scripts/verify_signed_delivery.py",
+      "bytes": 34755,
+      "sha256": "2b05419a51cff18b5ce24c015d0ebca0427969e8d7f764533b6faff586b60622"
+    },
+    {
+      "path": "tests/test_verify_signed_delivery.py",
+      "bytes": 33362,
+      "sha256": "dd07c10d42d5cbddff1d05228a88058e468453bab14342f0992e54e0f2b40ad6"
+    }
+  ],
+  "findings": [],
+  "verified": {
+    "existing_auth_and_post_receipt_and_context_requirements_retained": true,
+    "mandatory_music_receipt_and_actual_complete_context": true,
+    "actual_root_oauth_types_equal_pinned_original_canonical_hash": true,
+    "original_oauth_hash_independently_recomputed": "ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153",
+    "nonempty_music_usage_required": true,
+    "receipt_alone_cannot_bless_wrong_root_metadata": true,
+    "metadata_remains_bound_by_signed_info_special_slot": true,
+    "source_pin_unchanged_pending_root_publication": true,
+    "cms_fixture_third_factory_offset": 1024,
+    "validly_resigned_old_partial_mutated_factories_rejected": true,
+    "validly_resigned_wrong_oauth_info_fixture_separately_checks_cms_and_info_slot": true,
+    "all_33_focused_tests_passed": true,
+    "original_url_list_fixture_matches_exact_original_metadata": true
+  },
+  "scope": "Read-only verifier/tests review and focused synthetic CMS tests; no Apple, Git, CI, account or device action."
+}

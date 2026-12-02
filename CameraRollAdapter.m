@@ -3,10 +3,12 @@
 #import <AVFoundation/AVFoundation.h>
 #import <objc/runtime.h>
 #import "BRPairState.h"
+#import "BRRealMojiState.h"
 #import "BRBundleIdentity.h"
 #import "BRFrontOrientation.h"
 
 static BRPairState *BRState;
+static BRRealMojiState *BRRealMojiSelection;
 static const void *BRReplacementKey = &BRReplacementKey;
 static const void *BRPendingKey = &BRPendingKey;
 static NSMutableSet<NSString *> *BRHookedDelegates;
@@ -14,6 +16,10 @@ static NSMutableSet<NSString *> *BRHookedPhotos;
 static NSObject *BRHookLock;
 static NSString *const BRStatusNote = @"BRCameraRollStatus";
 static NSData *BRJPEG(UIImage *image);
+typedef NS_ENUM(NSUInteger, BRSelectionKind) {
+    BRSelectionPostPair,
+    BRSelectionRealMoji,
+};
 
 static NSData *BRFrontProcessorData(NSData *data) {
     UIImage *image = [UIImage imageWithData:data];
@@ -70,13 +76,23 @@ static void BRInstallSandboxGroupFallback(void) {
         method_setImplementation(defaultsMethod,(IMP)BRDefaultsInit);
     }
 }
-static BOOL BRKnownDelegate(Class cls) {
+static BOOL BRKnownPostDelegate(Class cls) {
     NSString *name = NSStringFromClass(cls);
     // Both classes and their ObjC ABI are verified in the supplied 4.93.0 binary.
     return [name isEqualToString:@"CameraKitData.PhotoCaptureDelegate"] ||
            [name isEqualToString:@"_TtC13CameraKitData20PhotoCaptureDelegate"] ||
            [name isEqualToString:@"Camera.CameraPhotoCaptureProcessor"] ||
            [name isEqualToString:@"_TtC6Camera27CameraPhotoCaptureProcessor"];
+}
+static BOOL BRLegacyRealMojiDelegate(Class cls) {
+    return cls && cls==objc_lookUpClass("_TtC6BeRealP33_84DFB0679E5C00DEFAFF3F8011C1ABAB20PhotoCaptureDelegate");
+}
+static BOOL BRKnownRealMojiDelegate(Class cls) {
+    // Exact class identities from this input's Objective-C metadata. Swift's
+    // display name for a private class is not a stable matching contract.
+    return cls && (BRLegacyRealMojiDelegate(cls) ||
+                   cls==objc_lookUpClass("_TtC19RealMojiCaptureData12SimpleCamera") ||
+                   cls==NSClassFromString(@"RealMojiCaptureData.SimpleCamera"));
 }
 static BRPhotoRole BRRoleForOutput(AVCapturePhotoOutput *output) {
     AVCaptureDevicePosition position = AVCaptureDevicePositionUnspecified;
@@ -97,19 +113,26 @@ static BRPhotoRole BRRoleForOutput(AVCapturePhotoOutput *output) {
 
 @interface BRReplacement : NSObject
 @property(nonatomic,strong) BRSelectedPair *pair;
+@property(nonatomic,strong) BRSelectedRealMoji *realMoji;
 @property(nonatomic,strong) NSData *data;
 @property(nonatomic) BRPhotoRole role;
+@property(nonatomic) BOOL delivered;
+@property(nonatomic,strong) NSDate *captureDeadline;
 @end
 @implementation BRReplacement
 @end
 
 static void BRRememberCapture(AVCapturePhotoOutput *output, AVCapturePhotoSettings *settings, BRReplacement *selected) {
     @synchronized(output) {
+        // A claimed single image is no longer governed by its arming deadline.
+        // Keep pending capture bookkeeping bounded from the request itself.
+        if (selected.realMoji) selected.captureDeadline=[NSDate dateWithTimeIntervalSinceNow:180];
         NSMutableDictionary *pending=objc_getAssociatedObject(output,BRPendingKey);
         if (!pending) { pending=[NSMutableDictionary new]; objc_setAssociatedObject(output,BRPendingKey,pending,OBJC_ASSOCIATION_RETAIN_NONATOMIC); }
         for (NSNumber *key in [pending.allKeys copy]) {
             BRReplacement *previous=pending[key];
-            if ([previous.pair.expires compare:NSDate.date]!=NSOrderedDescending) [pending removeObjectForKey:key];
+            NSDate *expires=previous.realMoji ? previous.captureDeadline : previous.pair.expires;
+            if (!expires || [expires compare:NSDate.date]!=NSOrderedDescending) [pending removeObjectForKey:key];
         }
         pending[@(settings.uniqueID)]=selected;
     }
@@ -132,7 +155,11 @@ static BOOL BRInstallPhotoGetter(Class cls) {
         IMP replacement = imp_implementationWithBlock(^NSData *(id photo) {
             BRReplacement *selected = objc_getAssociatedObject(photo, BRReplacementKey);
             if (!selected) return original(photo, selector);
-            if ([BRState consume:selected.role pair:selected.pair]) BRStatus(@"写真2枚を反映済み");
+            if (selected.realMoji) {
+                @synchronized(selected) {
+                    if (!selected.delivered) { selected.delivered=YES; BRStatus(@"RealMojiの写真を反映済み"); }
+                }
+            } else if ([BRState consume:selected.role pair:selected.pair]) BRStatus(@"写真2枚を反映済み");
             return selected.data;
         });
         // Install on the actual concrete class, including when it inherits the getter.
@@ -143,7 +170,7 @@ static BOOL BRInstallPhotoGetter(Class cls) {
 }
 static BOOL BRInstallDelegate(Class cls) {
     @synchronized(BRHookLock) {
-        if (!BRKnownDelegate(cls)) return NO;
+        if (!BRKnownPostDelegate(cls) && !BRKnownRealMojiDelegate(cls)) return NO;
         NSString *name = NSStringFromClass(cls);
         if ([BRHookedDelegates containsObject:name]) return YES;
         SEL selector = @selector(captureOutput:didFinishProcessingPhoto:error:);
@@ -156,8 +183,11 @@ static BOOL BRInstallDelegate(Class cls) {
                 if (BRInstallPhotoGetter(object_getClass(photo))) {
                     objc_setAssociatedObject(photo, BRReplacementKey, selected, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                 } else {
-                    [BRState clear]; BRStatus(@"再選択してください");
+                    if (!selected.realMoji) [BRState clear];
+                    BRStatus(@"再選択してください");
                 }
+            } else if (selected.realMoji && error) {
+                BRStatus(@"RealMoji撮影失敗・再選択");
             }
             original(delegate, selector, output, photo, error);
         });
@@ -182,6 +212,22 @@ static BOOL BRInstallCaptureHook(void) {
     if (!BRMethodMatches(method, 'v', 4)) return NO;
     void (*original)(id,SEL,AVCapturePhotoSettings *,id<AVCapturePhotoCaptureDelegate>) = (void *)method_getImplementation(method);
     IMP replacement = imp_implementationWithBlock(^(AVCapturePhotoOutput *output, AVCapturePhotoSettings *settings, id<AVCapturePhotoCaptureDelegate> delegate) {
+        Class delegateClass=object_getClass(delegate);
+        if (BRKnownRealMojiDelegate(delegateClass)) {
+            if ([BRRealMojiSelection currentAt:NSDate.date] && BRInstallDelegate(delegateClass)) {
+                BRSelectedRealMoji *image=[BRRealMojiSelection claimAt:NSDate.date];
+                if (image) {
+                    BRReplacement *selected=[BRReplacement new]; selected.realMoji=image; selected.data=image.data;
+                    // The verified legacy consumer forces orientation 6 before
+                    // its 500-pixel resize. SimpleCamera decodes upright data.
+                    if (BRLegacyRealMojiDelegate(delegateClass)) selected.data=BRFrontProcessorData(selected.data);
+                    if (selected.data) BRRememberCapture(output,settings,selected);
+                    else BRStatus(@"RealMoji写真の読み込み失敗・再選択");
+                }
+            }
+            original(output,selector,settings,delegate);
+            return;
+        }
         BRSelectedPair *pair=[BRState currentAt:NSDate.date];
         if (pair) {
             BRPhotoRole role=BRRoleForOutput(output);
@@ -221,6 +267,7 @@ static NSData *BRJPEG(UIImage *image) {
 
 @interface BRAssignmentController : UIViewController
 @property(nonatomic,strong) NSArray<UIImage *> *images;
+@property(nonatomic) BRSelectionKind selectionKind;
 @property(nonatomic,strong) UIImageView *backView;
 @property(nonatomic,strong) UIImageView *frontView;
 @property(nonatomic) BOOL swapped;
@@ -229,6 +276,19 @@ static NSData *BRJPEG(UIImage *image) {
 @implementation BRAssignmentController
 - (void)viewDidLoad {
     [super viewDidLoad]; self.view.backgroundColor=UIColor.blackColor;
+    if (self.selectionKind==BRSelectionRealMoji) {
+        UILabel *title=[UILabel new]; title.text=@"RealMoji用の写真"; title.font=[UIFont boldSystemFontOfSize:24]; title.textColor=UIColor.whiteColor;
+        self.backView=[[UIImageView alloc] initWithImage:self.images.firstObject];
+        self.backView.contentMode=UIViewContentModeScaleAspectFit; self.backView.backgroundColor=[UIColor colorWithWhite:0.1 alpha:1];
+        [self.backView.heightAnchor constraintEqualToConstant:MIN(280,MAX(120,CGRectGetHeight(self.view.bounds)-260))].active=YES;
+        UILabel *note=[UILabel new]; note.text=@"次のRealMoji撮影でこの写真を使います。"; note.numberOfLines=0; note.textColor=UIColor.whiteColor;
+        UIButton *use=[UIButton buttonWithType:UIButtonTypeSystem]; [use setTitle:@"次のRealMoji撮影に使う" forState:UIControlStateNormal]; [use addTarget:self action:@selector(use) forControlEvents:UIControlEventTouchUpInside];
+        UIButton *cancel=[UIButton buttonWithType:UIButtonTypeSystem]; [cancel setTitle:@"キャンセル" forState:UIControlStateNormal]; [cancel addTarget:self action:@selector(cancel) forControlEvents:UIControlEventTouchUpInside];
+        UIStackView *stack=[[UIStackView alloc] initWithArrangedSubviews:@[title,self.backView,note,use,cancel]];
+        stack.axis=UILayoutConstraintAxisVertical; stack.spacing=16; stack.translatesAutoresizingMaskIntoConstraints=NO; [self.view addSubview:stack];
+        [NSLayoutConstraint activateConstraints:@[[stack.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:20],[stack.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:24],[stack.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-24]]];
+        return;
+    }
     UILabel *title=[UILabel new]; title.text=@"写真の割り当て"; title.font=[UIFont boldSystemFontOfSize:24]; title.textColor=UIColor.whiteColor;
     UILabel *backLabel=[UILabel new]; backLabel.text=@"背面カメラ"; backLabel.textColor=UIColor.whiteColor;
     UILabel *frontLabel=[UILabel new]; frontLabel.text=@"前面カメラ"; frontLabel.textColor=UIColor.whiteColor;
@@ -248,10 +308,18 @@ static NSData *BRJPEG(UIImage *image) {
 - (void)swap { self.swapped=!self.swapped; self.backView.image=self.images[self.swapped?1:0]; self.frontView.image=self.images[self.swapped?0:1]; }
 - (void)cancel { dispatch_block_t finished=self.onDismiss; self.onDismiss=nil; [self dismissViewControllerAnimated:YES completion:finished]; }
 - (void)use {
+    if (self.selectionKind==BRSelectionRealMoji) {
+        BRSelectedRealMoji *image=[[BRSelectedRealMoji alloc] initWithData:BRJPEG(self.backView.image) expires:[NSDate dateWithTimeIntervalSinceNow:180]];
+        if (!image) { BRStatus(@"読み込み失敗"); return; }
+        [BRState clear]; [BRRealMojiSelection arm:image]; BRStatus(@"RealMoji準備完了・撮影へ");
+        dispatch_block_t finished=self.onDismiss; self.onDismiss=nil;
+        [self dismissViewControllerAnimated:YES completion:finished];
+        return;
+    }
     NSData *back=BRJPEG(self.backView.image), *front=BRJPEG(self.frontView.image);
     BRSelectedPair *pair=[[BRSelectedPair alloc] initWithBack:back front:front expires:[NSDate dateWithTimeIntervalSinceNow:180]];
     if (!pair) { BRStatus(@"読み込み失敗"); return; }
-    [BRState arm:pair]; BRStatus(@"準備完了・撮影へ");
+    [BRRealMojiSelection clear]; [BRState arm:pair]; BRStatus(@"準備完了・撮影へ");
     dispatch_block_t finished=self.onDismiss; self.onDismiss=nil;
     [self dismissViewControllerAnimated:YES completion:finished];
 }
@@ -264,7 +332,9 @@ static NSData *BRJPEG(UIImage *image) {
 @implementation BRPhotoOverlayWindow
 - (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event {
     UIView *hit=[super hitTest:point withEvent:event];
-    return hit && self.photoButton && [hit isDescendantOfView:self.photoButton] ? hit : nil;
+    // The root is transparent. Its controls and UIKit-owned menu content must
+    // receive touches; an empty area passes through to the application window.
+    return hit==self || hit==self.rootViewController.viewIfLoaded ? nil : hit;
 }
 @end
 
@@ -288,6 +358,7 @@ static NSData *BRJPEG(UIImage *image) {
 @property(nonatomic,strong) NSMutableArray *observers;
 @property(nonatomic,copy) NSString *displayStatus;
 @property(nonatomic) NSUInteger selectionGeneration;
+@property(nonatomic) BRSelectionKind selectionKind;
 @property(nonatomic) BOOL busy;
 @property(nonatomic) BOOL attaching;
 - (void)start;
@@ -299,6 +370,9 @@ static NSData *BRJPEG(UIImage *image) {
 - (void)abandonSelection;
 - (void)presentAssignmentIfReady;
 - (void)open;
+- (void)openRealMoji;
+- (void)beginSelection:(BRSelectionKind)kind;
+- (void)clearSelection;
 @end
 
 @implementation BRPhotoOverlayController
@@ -395,7 +469,7 @@ static NSData *BRJPEG(UIImage *image) {
     }
     if (self.selectionScene.activationState!=UISceneActivationStateForegroundActive || UIApplication.sharedApplication.applicationState!=UIApplicationStateActive) return;
     if (presenter.isBeingPresented || presenter.isBeingDismissed || presenter.presentedViewController) return;
-    BRAssignmentController *assignment=[BRAssignmentController new]; assignment.images=self.pendingImages;
+    BRAssignmentController *assignment=[BRAssignmentController new]; assignment.images=self.pendingImages; assignment.selectionKind=self.selectionKind;
     assignment.modalPresentationStyle=UIModalPresentationFullScreen; self.pendingImages=nil; self.loadingDeadline=nil;
     NSUInteger generation=self.selectionGeneration; __weak BRCameraRollUI *weakSelf=self;
     assignment.onDismiss=^{ BRCameraRollUI *ui=weakSelf; if (ui.selectionGeneration!=generation) return; [ui resetSelection]; [ui attach]; };
@@ -436,7 +510,12 @@ static NSData *BRJPEG(UIImage *image) {
             self.button.titleLabel.adjustsFontSizeToFitWidth=YES; self.button.titleLabel.minimumScaleFactor=0.7;
             self.button.accessibilityIdentifier=@"bereal493.photo-selection";
             [self.button addTarget:self action:@selector(open) forControlEvents:UIControlEventTouchUpInside];
-            [self.button addGestureRecognizer:[[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(clear:)]];
+            __weak BRCameraRollUI *weakSelf=self;
+            self.button.menu=[UIMenu menuWithChildren:@[
+                [UIAction actionWithTitle:@"投稿用：写真2枚" image:nil identifier:nil handler:^(UIAction *action) { [weakSelf open]; }],
+                [UIAction actionWithTitle:@"RealMoji用：写真1枚" image:nil identifier:nil handler:^(UIAction *action) { [weakSelf openRealMoji]; }],
+                [UIAction actionWithTitle:@"選択を解除" image:nil identifier:nil handler:^(UIAction *action) { [weakSelf clearSelection]; }]
+            ]];
         }
         if (!self.overlayWindow) {
             BRPhotoOverlayWindow *overlay=[[BRPhotoOverlayWindow alloc] initWithWindowScene:host.windowScene];
@@ -453,19 +532,25 @@ static NSData *BRJPEG(UIImage *image) {
         self.overlayWindow.frame=host.windowScene.coordinateSpace.bounds;
         self.overlayWindow.rootViewController.view.frame=self.overlayWindow.bounds;
         BOOL loading=self.loadingDeadline!=nil || self.pendingImages!=nil;
+        self.button.showsMenuAsPrimaryAction=!loading;
         [self.button setTitle:loading?@"読み込み中・タップで中止":(self.displayStatus?:@"写真を選択") forState:UIControlStateNormal];
         self.button.hidden=NO; self.button.enabled=YES; self.button.alpha=1;
         [self layoutButton];
-        // Visibility never makes this window key. All touches outside the button pass through.
+        // Visibility never makes this window key. Empty overlay areas pass through.
         self.overlayWindow.hidden=self.picker!=nil || self.assignment!=nil;
     } @finally { self.attaching=NO; }
 }
-- (void)clear:(UILongPressGestureRecognizer *)press {
-    if (press.state!=UIGestureRecognizerStateBegan) return;
+- (void)clearSelection {
     if (self.loadingDeadline || self.pendingImages) [self resetSelection];
-    [BRState clear]; self.displayStatus=@"写真を選択"; [self attach];
+    [BRState clear]; [BRRealMojiSelection clear]; self.displayStatus=@"写真を選択"; [self attach];
 }
 - (void)open {
+    [self beginSelection:BRSelectionPostPair];
+}
+- (void)openRealMoji {
+    [self beginSelection:BRSelectionRealMoji];
+}
+- (void)beginSelection:(BRSelectionKind)kind {
     if (self.loadingDeadline || self.pendingImages) {
         [self resetSelection]; self.displayStatus=@"写真を選択"; [self attach]; return;
     }
@@ -474,9 +559,10 @@ static NSData *BRJPEG(UIImage *image) {
     if (!host || !vc || vc.viewIfLoaded.window!=host || vc.isBeingPresented || vc.isBeingDismissed || vc.presentedViewController) {
         self.displayStatus=@"画面切替中・再試行"; [self attach]; return;
     }
-    [self resetSelection]; [BRState clear]; self.displayStatus=@"写真を選択";
+    [self resetSelection]; [BRState clear]; [BRRealMojiSelection clear]; self.displayStatus=@"写真を選択";
+    self.selectionKind=kind;
     PHPickerConfiguration *configuration=[[PHPickerConfiguration alloc] init]; configuration.filter=PHPickerFilter.imagesFilter;
-    configuration.selectionLimit=2; configuration.selection=PHPickerConfigurationSelectionOrdered;
+    configuration.selectionLimit=kind==BRSelectionRealMoji?1:2; configuration.selection=PHPickerConfigurationSelectionOrdered;
     PHPickerViewController *picker=[[PHPickerViewController alloc] initWithConfiguration:configuration]; picker.delegate=self;
     self.busy=YES; self.picker=picker; self.selectionWindow=host; self.selectionScene=host.windowScene; self.selectionPresenter=vc;
     self.presentationDeadline=[NSDate dateWithTimeIntervalSinceNow:3];
@@ -498,9 +584,11 @@ static NSData *BRJPEG(UIImage *image) {
     [picker dismissViewControllerAnimated:YES completion:^{
         BRCameraRollUI *ui=weakSelf; if (!ui || ui.selectionGeneration!=generation) return;
         ui.picker=nil; ui.presentationDeadline=nil;
-        if (results.count!=2) { [ui resetSelection]; [ui attach]; return; }
+        NSUInteger count=ui.selectionKind==BRSelectionRealMoji?1:2;
+        if (results.count!=count) { [ui resetSelection]; [ui attach]; return; }
         ui.loadingDeadline=[NSDate dateWithTimeIntervalSinceNow:45]; ui.pendingLoads=[NSMutableArray new]; [ui attach];
-        dispatch_group_t group=dispatch_group_create(); NSMutableArray *slots=[NSMutableArray arrayWithObjects:NSNull.null,NSNull.null,nil];
+        dispatch_group_t group=dispatch_group_create(); NSMutableArray *slots=[NSMutableArray new];
+        for (NSUInteger index=0; index<count; ++index) [slots addObject:NSNull.null];
         [results enumerateObjectsUsingBlock:^(PHPickerResult *result, NSUInteger index, BOOL *stop) {
             if (![result.itemProvider canLoadObjectOfClass:UIImage.class]) return;
             dispatch_group_enter(group); __block BOOL completed=NO;
@@ -516,7 +604,9 @@ static NSData *BRJPEG(UIImage *image) {
         dispatch_group_notify(group,dispatch_get_main_queue(),^{
             BRCameraRollUI *current=weakSelf; if (!current || current.selectionGeneration!=generation) return;
             current.pendingLoads=nil;
-            if (![slots[0] isKindOfClass:UIImage.class] || ![slots[1] isKindOfClass:UIImage.class]) {
+            BOOL valid=YES;
+            for (id image in slots) if (![image isKindOfClass:UIImage.class]) valid=NO;
+            if (!valid) {
                 [current resetSelection]; BRStatus(@"読み込み失敗"); [current attach]; return;
             }
             current.pendingImages=[slots copy];
@@ -531,7 +621,7 @@ __attribute__((constructor)) static void BRCameraRollInit(void) {
     NSDictionary *info=NSBundle.mainBundle.infoDictionary;
     if (![info[@"CFBundleShortVersionString"] isEqual:@"4.93.0"] || ![info[@"CFBundleVersion"] isEqual:@"23026"]) return;
     BRInstallSandboxGroupFallback();
-    BRState=[BRPairState new]; BRHookLock=[NSObject new]; BRHookedDelegates=[NSMutableSet new]; BRHookedPhotos=[NSMutableSet new];
+    BRState=[BRPairState new]; BRRealMojiSelection=[BRRealMojiState new]; BRHookLock=[NSObject new]; BRHookedDelegates=[NSMutableSet new]; BRHookedPhotos=[NSMutableSet new];
     if (!BRInstallCaptureHook()) return;
     dispatch_async(dispatch_get_main_queue(),^{
         static BRCameraRollUI *ui; ui=[BRCameraRollUI new];

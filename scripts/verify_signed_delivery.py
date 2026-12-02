@@ -26,12 +26,16 @@ import zipfile
 ORIGINAL_SHA = 'e7d77665740c61f2b0d6eae21cb6052acd2add364db3f6b5fc9ef9198ac31cbc'
 INPUT_SOURCE_COMMIT = '1f749cd1b2433d2a32694d5c91849d22f84f429f'
 SOURCE_COMMIT = '0e1f94e1f7bbf5bf05d5fe1f1197d382acdc1a6b'
+OAUTH_URL_TYPES_SHA256 = 'ee1231bfa625392b4aeb2357c328e988a994d3002c6b3e9240313536f67bb153'
 _auth_spec = importlib.util.spec_from_file_location('bereal_auth_patch', Path(__file__).with_name('auth_keychain_patch.py'))
 AUTH_PATCH = importlib.util.module_from_spec(_auth_spec)
 _auth_spec.loader.exec_module(AUTH_PATCH)
 _post_spec = importlib.util.spec_from_file_location('bereal_post_storage_patch', Path(__file__).with_name('post_storage_patch.py'))
 POST_STORAGE_PATCH = importlib.util.module_from_spec(_post_spec)
 _post_spec.loader.exec_module(POST_STORAGE_PATCH)
+_music_spec = importlib.util.spec_from_file_location('bereal_music_storage_patch', Path(__file__).with_name('music_storage_patch.py'))
+MUSIC_STORAGE_PATCH = importlib.util.module_from_spec(_music_spec)
+_music_spec.loader.exec_module(MUSIC_STORAGE_PATCH)
 ROOT_ID = 'com.ayato.bereal493'
 SUFFIXES = ('', '.iMessageExtension', '.RealMojiNotificationContentExtension',
             '.NotificationServiceExtension', '.Widgets')
@@ -368,6 +372,10 @@ def verify(ipa, receipt_path):
             'CI receipt authentication storage patch differs from the verified contract')
     require(receipt.get('post_storage_keychain_patch') == POST_STORAGE_PATCH.public_receipt(),
             'CI receipt post storage patch differs from the verified contract')
+    require(receipt.get('music_credentials_keychain_patch') == MUSIC_STORAGE_PATCH.public_receipt(),
+            'CI receipt music credentials storage patch differs from the verified contract')
+    require(receipt.get('oauth_url_types_sha256') == OAUTH_URL_TYPES_SHA256,
+            'CI receipt OAuth URL types differ from the preserved original contract')
     certificate_cache, profiles, verified_executables, provisioned_devices = {}, [], set(), set()
     total_macho = total_slices = 0
     with tempfile.TemporaryDirectory(prefix='bereal-delivery-check-') as directory, zipfile.ZipFile(ipa) as archive:
@@ -406,6 +414,16 @@ def verify(ipa, receipt_path):
             if identifier == ROOT_ID:
                 require(info.get('CFBundleShortVersionString') == '4.93.0' and info.get('CFBundleVersion') == '23026',
                         'BeReal root version/build mismatch')
+                url_types = info.get('CFBundleURLTypes')
+                require(isinstance(url_types, list) and all(isinstance(item, dict) for item in url_types),
+                        'Root OAuth URL types are missing or invalid')
+                oauth_digest = hashlib.sha256(json.dumps(url_types, sort_keys=True,
+                    separators=(',', ':'), ensure_ascii=True).encode('ascii')).hexdigest()
+                require(oauth_digest == OAUTH_URL_TYPES_SHA256,
+                        'Root OAuth URL types differ from the preserved original contract')
+                music_usage = info.get('NSAppleMusicUsageDescription')
+                require(isinstance(music_usage, str) and music_usage.strip(),
+                        'Root Apple Music privacy usage description is missing')
             executable = info.get('CFBundleExecutable')
             require(isinstance(executable, str) and executable and '/' not in executable and '\\' not in executable
                     and executable not in ('.', '..'), 'Invalid executable name')
@@ -494,6 +512,7 @@ def verify(ipa, receipt_path):
         root_data = archive.read(app + '/' + root_info['CFBundleExecutable'])
         AUTH_PATCH.verify_patched_main(root_data)
         POST_STORAGE_PATCH.verify_patched_main(root_data)
+        MUSIC_STORAGE_PATCH.verify_patched_main(root_data)
         for piece in macho_slices(root_data):
             endian, _, load_commands = commands(piece)
             dependencies = []
@@ -519,7 +538,10 @@ def verify(ipa, receipt_path):
                                       'xml_entitlement_and_resource_special_slot_hashes': True,
                                       'adapter_dependency_injected_once': True,
                                       'auth_keychain_patch': AUTH_PATCH.public_receipt(),
-                                      'post_storage_keychain_patch': POST_STORAGE_PATCH.public_receipt(), 'profiles': profiles},
+                                      'post_storage_keychain_patch': POST_STORAGE_PATCH.public_receipt(),
+                                      'music_credentials_keychain_patch': MUSIC_STORAGE_PATCH.public_receipt(),
+                                      'oauth_url_types_sha256': oauth_digest,
+                                      'apple_music_usage_description_present': True, 'profiles': profiles},
             'ci_evidence': {'macos_codesign_verification': ci_signature, 'registered_device_count': 1,
                             'profile_selection': profile_selection or 'exact profiles'},
             'limitations': ['Apple certificate-chain trust and codesign are not independently checked on Linux.',

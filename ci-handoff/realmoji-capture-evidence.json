@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "status": "verified_exact_original_realmoji_capture_routes",
+  "original_ipa_bytes": 142120475,
+  "original_ipa_sha256": "e7d77665740c61f2b0d6eae21cb6052acd2add364db3f6b5fc9ef9198ac31cbc",
+  "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+  "baseline_r4_adapter_source_commit": "0e1f94e1f7bbf5bf05d5fe1f1197d382acdc1a6b",
+  "baseline_r4_adapter_sha256": "c869121d0b12207b84bb2afbb7c8e698ca80b29cf48bdf4e43970a151cfc45a4",
+  "objc_delegate_metadata": {
+    "scope": "Exact-original Objective-C class and instance-method metadata only",
+    "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+    "pointer_format": "DYLD_CHAINED_PTR_64_OFFSET (6)",
+    "data_segment_pointer_formats": [
+      {
+        "segment_index": 2,
+        "segment_image_offset": "0x3d30000",
+        "pointer_format": 6,
+        "page_size": 16384
+      },
+      {
+        "segment_index": 3,
+        "segment_image_offset": "0x3f80000",
+        "pointer_format": 6,
+        "page_size": 16384
+      }
+    ],
+    "classes": [
+      {
+        "candidate_role": "legacy_realmoji_photo_delegate",
+        "runtime_class_name": "_TtC6BeRealP33_84DFB0679E5C00DEFAFF3F8011C1ABAB20PhotoCaptureDelegate",
+        "classlist_entry_image_offset": "0x3f73a08",
+        "instance_class_image_offset": "0x41266e0",
+        "instance_ro_image_offset": "0x4126680",
+        "instance_ro_flags": "0x184",
+        "runtime_name_image_offset": "0x344dc40",
+        "instance_method_list_image_offset": "0x31de8a0",
+        "metaclass_image_offset": "0x4170ad0",
+        "metaclass_ro_image_offset": "0x3f80c68",
+        "instance_methods": [
+          {
+            "record_image_offset": "0x31de8a8",
+            "selector_reference_image_offset": "0x41135a8",
+            "selector_string_image_offset": "0x3a2706a",
+            "selector": "captureOutput:didFinishProcessingPhoto:error:",
+            "type_string_image_offset": "0x344dc90",
+            "type_encoding": "v40@0:8@16@24@32",
+            "implementation_image_offset": "0x1b79c"
+          },
+          {
+            "record_image_offset": "0x31de8b4",
+            "selector_reference_image_offset": "0x40ff0e0",
+            "selector_string_image_offset": "0x3a3da58",
+            "selector": "init",
+            "type_string_image_offset": "0x34513e0",
+            "type_encoding": "@16@0:8",
+            "implementation_image_offset": "0x1b814"
+          },
+          {
+            "record_image_offset": "0x31de8c0",
+            "selector_reference_image_offset": "0x41129e8",
+            "selector_string_image_offset": "0x39d61c0",
+            "selector": ".cxx_destruct",
+            "type_string_image_offset": "0x344d8e0",
+            "type_encoding": "v16@0:8",
+            "implementation_image_offset": "0x1b840"
+          }
+        ],
+        "verified_photo_callback": {
+          "record_image_offset": "0x31de8a8",
+          "selector_reference_image_offset": "0x41135a8",
+          "selector_string_image_offset": "0x3a2706a",
+          "selector": "captureOutput:didFinishProcessingPhoto:error:",
+          "type_string_image_offset": "0x344dc90",
+          "type_encoding": "v40@0:8@16@24@32",
+          "implementation_image_offset": "0x1b79c"
+        },
+        "finish_capture_callback_declared": false,
+        "existing_r4_delegate_allowlist_contains_class": false
+      },
+      {
+        "candidate_role": "realmoji_simple_camera",
+        "runtime_class_name": "_TtC19RealMojiCaptureData12SimpleCamera",
+        "classlist_entry_image_offset": "0x3f77d80",
+        "instance_class_image_offset": "0x4144008",
+        "instance_ro_image_offset": "0x4143fa0",
+        "instance_ro_flags": "0x1c4",
+        "runtime_name_image_offset": "0x34ec8b0",
+        "instance_method_list_image_offset": "0x3229898",
+        "metaclass_image_offset": "0x42f91d0",
+        "metaclass_ro_image_offset": "0x402db30",
+        "instance_methods": [
+          {
+            "record_image_offset": "0x32298a0",
+            "selector_reference_image_offset": "0x41135a0",
+            "selector_string_image_offset": "0x3a27258",
+            "selector": "captureOutput:didOutputSampleBuffer:fromConnection:",
+            "type_string_image_offset": "0x34d3ba0",
+            "type_encoding": "v40@0:8@16^{opaqueCMSampleBuffer=}24@32",
+            "implementation_image_offset": "0x22be810"
+          },
+          {
+            "record_image_offset": "0x32298ac",
+            "selector_reference_image_offset": "0x41135a8",
+            "selector_string_image_offset": "0x3a2706a",
+            "selector": "captureOutput:didFinishProcessingPhoto:error:",
+            "type_string_image_offset": "0x344dc90",
+            "type_encoding": "v40@0:8@16@24@32",
+            "implementation_image_offset": "0x22be790"
+          },
+          {
+            "record_image_offset": "0x32298b8",
+            "selector_reference_image_offset": "0x40ff0e0",
+            "selector_string_image_offset": "0x3a3da58",
+            "selector": "init",
+            "type_string_image_offset": "0x34513e0",
+            "type_encoding": "@16@0:8",
+            "implementation_image_offset": "0x22be498"
+          },
+          {
+            "record_image_offset": "0x32298c4",
+            "selector_reference_image_offset": "0x41129e8",
+            "selector_string_image_offset": "0x39d61c0",
+            "selector": ".cxx_destruct",
+            "type_string_image_offset": "0x344d8e0",
+            "type_encoding": "v16@0:8",
+            "implementation_image_offset": "0x22be4f8"
+          }
+        ],
+        "verified_photo_callback": {
+          "record_image_offset": "0x32298ac",
+          "selector_reference_image_offset": "0x41135a8",
+          "selector_string_image_offset": "0x3a2706a",
+          "selector": "captureOutput:didFinishProcessingPhoto:error:",
+          "type_string_image_offset": "0x344dc90",
+          "type_encoding": "v40@0:8@16@24@32",
+          "implementation_image_offset": "0x22be790"
+        },
+        "finish_capture_callback_declared": false,
+        "existing_r4_delegate_allowlist_contains_class": false
+      }
+    ],
+    "conclusion": "Both RealMoji capture candidates have the verified five-argument Objective-C photo callback (self, selector, output, photo, error) and are absent from the existing R4 delegate allowlist.",
+    "limits": [
+      "Caller semantics, saved/instant UI reachability and downstream crop/orientation require separate code-flow analysis.",
+      "No device, camera, selected-image injection, registration, sending or posting test was performed.",
+      "No binary or product source changes were made."
+    ]
+  },
+  "verified_instruction_selector_import_checks": [
+    {
+      "instruction_image_offset": "0x1b7e8",
+      "operation": "bl #0x10001bac0",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22be7dc",
+      "operation": "bl #0x1022bea3c",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x40eea48",
+      "selector": "fileDataRepresentation",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1bb18",
+      "operation": "ldr x1, [x8, #0xa48]",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1bb1c",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1bb30",
+      "operation": "bl #0x103147124",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1bb68",
+      "operation": "blr x19",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1b65c",
+      "operation": "bl #0x1031557c4",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22bea74",
+      "operation": "ldr x1, [x8, #0xa48]",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22bea78",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22bea8c",
+      "operation": "bl #0x103147124",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x40ff798",
+      "selector": "initWithData:scale:",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beac0",
+      "operation": "ldr x1, [x8, #0x798]",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beac4",
+      "operation": "fmov d0, #1.00000000",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22bead0",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x4107f90",
+      "selector": "sd_resizedImageWithSize:scaleMode:",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beaf0",
+      "operation": "ldr x1, [x8, #0xf90]",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beaf4",
+      "operation": "mov x8, #0x400000000000",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beaf8",
+      "operation": "movk x8, #0x407f, lsl #48",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beb08",
+      "operation": "mov w2, #2",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beb0c",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22beb44",
+      "operation": "blr x21",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x19130",
+      "operation": "b #0x10001a7a8",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1ad80",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x40eea40",
+      "selector": "capturePhotoWithSettings:delegate:",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1ad00",
+      "operation": "bl #0x10001b854",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1b85c",
+      "operation": "adrp x0, #0x104126000",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1b860",
+      "operation": "add x0, x0, #0x6e0",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1ad1c",
+      "operation": "add x9, x9, #0x90c",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1b90c",
+      "operation": "b #0x10001b9b4",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1ba10",
+      "operation": "b #0x10001b5f4",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1aa4c",
+      "operation": "add x5, x5, #0x8fc",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1b904",
+      "operation": "b #0x10001b490",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1b554",
+      "operation": "bl #0x10001b854",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1b5cc",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1aedc",
+      "operation": "br x2",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x191dc",
+      "operation": "add x8, x8, #0xba8",
+      "verified": true
+    },
+    {
+      "async_descriptor_image_offset": "0x3249ba8",
+      "entry_image_offset": "0x1a2c8",
+      "frame_bytes": 32,
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x19224",
+      "operation": "br x2",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a2d0",
+      "operation": "add x0, x0, #0x2e0",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x40ff780",
+      "selector": "initWithData:",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a32c",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x40f34e0",
+      "selector": "CGImage",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a348",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x40ff5d8",
+      "selector": "initWithCGImage:scale:orientation:",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a368",
+      "operation": "ldr x1, [x8, #0x5d8]",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a374",
+      "operation": "mov w3, #6",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a378",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a384",
+      "operation": "ldr x1, [x8, #0xf90]",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a388",
+      "operation": "mov x8, #0x400000000000",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a38c",
+      "operation": "movk x8, #0x407f, lsl #48",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a398",
+      "operation": "mov w2, #2",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1a39c",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "selector_reference_image_offset": "0x40eea58",
+      "selector": "defaultDeviceWithDeviceType:mediaType:position:",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1afc8",
+      "operation": "mov w4, #2",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x1afcc",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22be438",
+      "operation": "ldr x1, [x8, #0xa40]",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22be444",
+      "operation": "mov x3, x20",
+      "verified": true
+    },
+    {
+      "instruction_image_offset": "0x22be448",
+      "operation": "bl #0x10315a294",
+      "verified": true
+    },
+    {
+      "bound_symbol_reference_image_offset": "0x4118948",
+      "symbol": "_OBJC_CLASS_$_UIImage",
+      "verified": true
+    },
+    {
+      "bound_symbol_reference_image_offset": "0x4118988",
+      "symbol": "_OBJC_CLASS_$_AVCapturePhotoOutput",
+      "verified": true
+    },
+    {
+      "bound_symbol_reference_image_offset": "0x4118970",
+      "symbol": "_OBJC_CLASS_$_AVCapturePhotoSettings",
+      "verified": true
+    },
+    {
+      "import_stub_image_offset": "0x315a294",
+      "symbol": "_objc_msgSend",
+      "verified": true
+    },
+    {
+      "import_stub_image_offset": "0x3147124",
+      "symbol": "_$s10Foundation4DataV36_unconditionallyBridgeFromObjectiveCyACSo6NSDataCSgFZ",
+      "verified": true
+    },
+    {
+      "import_stub_image_offset": "0x31557c4",
+      "symbol": "_$sScC6resume9returningyxn_tF",
+      "verified": true
+    }
+  ],
+  "verified_check_count": 65,
+  "code_contexts": [
+    {
+      "label": "legacy_objc_photo_callback",
+      "start_image_offset": "0x1b79c",
+      "bytes": 120,
+      "sha256": "61e8b5cc7aee66c785082cb237470fb0f896d7917397aa279c533c68b7aed87c",
+      "boundary_basis": "LC_FUNCTION_STARTS"
+    },
+    {
+      "label": "legacy_data_body",
+      "start_image_offset": "0x1bac0",
+      "bytes": 268,
+      "sha256": "96978b5d99d775aa7bd7409ae29c10aec01323abeafbb08d3fd9f81a025b2540",
+      "boundary_basis": "LC_FUNCTION_STARTS"
+    },
+    {
+      "label": "legacy_async_capture",
+      "start_image_offset": "0x1a7a8",
+      "bytes": 156,
+      "sha256": "e9f96f2d4b699311032f41c6ac4bfd1531cc74fb3c96979c27ab1e0dca1fadc5",
+      "boundary_basis": "LC_FUNCTION_STARTS"
+    },
+    {
+      "label": "legacy_result_to_image_decoder",
+      "start_image_offset": "0x19134",
+      "bytes": 244,
+      "sha256": "1217bf7cf8978d5c0ccba18f73f689ba6b5a29a6699b86d250997bf53ca4f20b",
+      "boundary_basis": "LC_FUNCTION_STARTS"
+    },
+    {
+      "label": "legacy_image_decoder",
+      "start_image_offset": "0x1a2e0",
+      "bytes": 256,
+      "sha256": "95bfbcc60408a0553cc745f483cda048e056b4035ffa6e81768f61b0c43406e6",
+      "boundary_basis": "LC_FUNCTION_STARTS"
+    },
+    {
+      "label": "modern_objc_photo_callback",
+      "start_image_offset": "0x22be790",
+      "bytes": 120,
+      "sha256": "34df2e504bdb5384546773629a647fd00e794caa3415644445208d159ec6befb",
+      "boundary_basis": "LC_FUNCTION_STARTS"
+    },
+    {
+      "label": "modern_photo_data_and_resize",
+      "start_image_offset": "0x22bea3c",
+      "bytes": 320,
+      "sha256": "2481af88e1a714ae33456489da2868e13e45fed582fb355268fea52163543425",
+      "boundary_basis": "LC_FUNCTION_STARTS"
+    }
+  ],
+  "integration_contract": {
+    "runtime_matching": "Exact Class identity resolved from the two verified Objective-C RO names; no broad suffix matching or unverified Swift private display name.",
+    "capture_selector": "capturePhotoWithSettings:delegate:",
+    "callback_selector": "captureOutput:didFinishProcessingPhoto:error:",
+    "callback_encoding": "v40@0:8@16@24@32",
+    "source_replacement_selector": "fileDataRepresentation",
+    "legacy_private_delegate_pixels": "Pretranspose upright image pixels with inverse EXIF-5 before encoding upright JPEG. Its downstream native decoder forces UIImage orientation 6 (LeftMirrored) then square-resizes to 500 x 500, numeric scale mode 2.",
+    "simple_camera_pixels": "Upright JPEG without legacy inverse transform. Its callback directly decodes UIImage(data, scale=1) and square-resizes to 500 x 500, numeric scale mode 2.",
+    "selection_state": "Separate one-image immutable selection, armed for 180 seconds. Atomically claim only after an exact RealMoji delegate and callback ABI match. Claim disarms globally before asynchronous capture; retain claimed object on the photo for repeat getters.",
+    "stale_completion_policy": "Never clear or consume a new globally armed selection from an old photo getter/completion/error. An identity-conditional cancellation may clear only its own still-armed selection.",
+    "unrelated_routes": "Leave ordinary dual-camera pair state and every unrecognized delegate unchanged.",
+    "native_capture_and_result_paths": "Preserve native camera capture, normal error handling, image resizing, saved/instant registration and send flows; replace only the returned photo data."
+  },
+  "superseded_analysis_note": "An early callback-only observation said neither RealMoji callback needed pixel compensation. Full legacy async-consumer tracing disproved that claim: legacy requires inverse EXIF-5; only SimpleCamera needs upright bytes unchanged.",
+  "limits": [
+    "Saved and instant screen reachability can vary by app feature configuration; both verified delegate routes are covered by the proposed adapter.",
+    "Static original code and declared ABI evidence does not establish physical-device camera behavior or successful registration/sending.",
+    "No user photos, original binary bytes, account identifiers or private credentials are included in this report.",
+    "No device installation, capture, registration, sending or live posting was performed."
+  ]
+}

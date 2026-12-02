@@ -20,6 +20,10 @@ _post_spec = importlib.util.spec_from_file_location('bereal_post_storage_patch',
 POST_STORAGE_PATCH = importlib.util.module_from_spec(_post_spec)
 _post_spec.loader.exec_module(POST_STORAGE_PATCH)
 
+_music_spec = importlib.util.spec_from_file_location('bereal_music_storage_patch', Path(__file__).with_name('music_storage_patch.py'))
+MUSIC_STORAGE_PATCH = importlib.util.module_from_spec(_music_spec)
+_music_spec.loader.exec_module(MUSIC_STORAGE_PATCH)
+
 
 def load_commands(data):
     if len(data) < 32 or struct.unpack_from('<I', data)[0] != 0xFEEDFACF:
@@ -112,7 +116,9 @@ def package(source, library, output):
             raise ValueError('Unexpected application identity or version')
         main_path = 'Payload/BeReal.app/' + info['CFBundleExecutable']
         authenticated_main = AUTH_PATCH.patch_original_main(archive.read(main_path))
-        main = rebuild(POST_STORAGE_PATCH.patch_after_auth_main(authenticated_main), DYLIB_PATH)
+        post_storage_main = POST_STORAGE_PATCH.patch_after_auth_main(authenticated_main)
+        music_storage_main = MUSIC_STORAGE_PATCH.patch_after_post_main(post_storage_main)
+        main = rebuild(music_storage_main, DYLIB_PATH)
         library_path = 'Payload/BeReal.app/Frameworks/CameraRollAdapter.dylib'
         if library_path in names:
             raise ValueError('Adapter already exists')
@@ -129,12 +135,14 @@ def package(source, library, output):
             item.compress_type = zipfile.ZIP_DEFLATED
             target.writestr(item, adapter)
     with zipfile.ZipFile(output) as archive:
-        commands, _ = load_commands(archive.read(main_path))
+        packaged_main = archive.read(main_path)
+        commands, _ = load_commands(packaged_main)
         dependency_count = sum(command == 0xC and DYLIB_PATH.encode() + b'\0' in raw for command, raw in commands)
         if dependency_count != 1 or any(command == 0x1D for command, _ in commands):
             raise ValueError('Output load-command verification failed')
-        AUTH_PATCH.verify_patched_main(archive.read(main_path))
-        POST_STORAGE_PATCH.verify_patched_main(archive.read(main_path))
+        AUTH_PATCH.verify_patched_main(packaged_main)
+        POST_STORAGE_PATCH.verify_patched_main(packaged_main)
+        MUSIC_STORAGE_PATCH.verify_patched_main(packaged_main)
         if archive.testzip() is not None:
             raise ValueError('Output ZIP verification failed')
     with output.open('rb') as stream:
@@ -142,6 +150,7 @@ def package(source, library, output):
     return {'file': output.name, 'sha256': digest, 'input_sha256': ORIGINAL_SHA256,
             'auth_keychain_patch': AUTH_PATCH.public_receipt(),
             'post_storage_keychain_patch': POST_STORAGE_PATCH.public_receipt(),
+            'music_credentials_keychain_patch': MUSIC_STORAGE_PATCH.public_receipt(),
             'signature': 'unsigned; full nested-code signing and device provisioning required',
             'adapter': 'implemented; compiled; no device execution or posting test performed'}
 

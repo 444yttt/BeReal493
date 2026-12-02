@@ -1,0 +1,224 @@
+{
+  "status": "verified_native_music_kit_default_request_flow",
+  "original_main_sha256": "d64203bfef02feb41680a43224762e8e5be2f9723e6f62924d8d5bfc2d1b2cd6",
+  "assertion_count": 20,
+  "checks": [
+    {
+      "name": "music_kit_imports_present",
+      "passed": true
+    },
+    {
+      "name": "url_request_music_data_constructor",
+      "passed": true
+    },
+    {
+      "name": "music_data_response_import",
+      "passed": true
+    },
+    {
+      "name": "authorization_request_import",
+      "passed": true
+    },
+    {
+      "name": "catalog_search_constructor_import",
+      "passed": true
+    },
+    {
+      "name": "no_token_provider_or_auto_authorize_override_import",
+      "passed": true
+    },
+    {
+      "name": "no_obvious_manual_music_token_string",
+      "passed": true
+    },
+    {
+      "name": "apple_music_catalog_api_prefix",
+      "passed": true
+    },
+    {
+      "name": "instruction_8e1154",
+      "passed": true,
+      "file_offset": "0x8e1154",
+      "mnemonic": "b",
+      "operands": "#0x1031526d4"
+    },
+    {
+      "name": "instruction_8e167c",
+      "passed": true,
+      "file_offset": "0x8e167c",
+      "mnemonic": "bl",
+      "operands": "#0x103146380"
+    },
+    {
+      "name": "instruction_8e169c",
+      "passed": true,
+      "file_offset": "0x8e169c",
+      "mnemonic": "bl",
+      "operands": "#0x1031526c8"
+    },
+    {
+      "name": "instruction_8e0b54",
+      "passed": true,
+      "file_offset": "0x8e0b54",
+      "mnemonic": "b",
+      "operands": "#0x103152704"
+    },
+    {
+      "name": "instruction_8de378",
+      "passed": true,
+      "file_offset": "0x8de378",
+      "mnemonic": "b",
+      "operands": "#0x103152788"
+    },
+    {
+      "name": "instruction_931d40",
+      "passed": true,
+      "file_offset": "0x931d40",
+      "mnemonic": "bl",
+      "operands": "#0x1031527f4"
+    },
+    {
+      "name": "instruction_932c80",
+      "passed": true,
+      "file_offset": "0x932c80",
+      "mnemonic": "b",
+      "operands": "#0x10315280c"
+    },
+    {
+      "name": "r4_unchanged_data_factory_continuation",
+      "passed": true
+    },
+    {
+      "name": "r4_unchanged_data_response",
+      "passed": true
+    },
+    {
+      "name": "r4_unchanged_permission_request",
+      "passed": true
+    },
+    {
+      "name": "r4_unchanged_catalog_search_init",
+      "passed": true
+    },
+    {
+      "name": "r4_unchanged_catalog_search_response",
+      "passed": true
+    }
+  ],
+  "music_kit_imports": {
+    "0x3152698": "_$s8MusicKit06SystemA6PlayerC5queueAA0aD0C5QueueCvgTj",
+    "0x31526a4": "_$s8MusicKit06SystemA6PlayerC6sharedACvgZ",
+    "0x31526b0": "_$s8MusicKit06SystemA6PlayerCMa",
+    "0x31526bc": "_$s8MusicKit07PartialA8PropertyCA2A8PlaylistVRszlE6tracksAA0a12RelationshipD0CyAeA5TrackOGvgZ",
+    "0x31526c8": "_$s8MusicKit0A11DataRequestV03urlD0AC10Foundation10URLRequestV_tcfC",
+    "0x31526d4": "_$s8MusicKit0A11DataRequestV18currentCountryCodeSSvgZ",
+    "0x31526e0": "_$s8MusicKit0A11DataRequestV5ErrorV4codeSivg",
+    "0x31526ec": "_$s8MusicKit0A11DataRequestV5ErrorV6statusSivg",
+    "0x31526f8": "_$s8MusicKit0A11DataRequestV5ErrorVMa",
+    "0x3152704": "_$s8MusicKit0A11DataRequestV8responseAA0aC8ResponseVyYaKF",
+    "0x3152710": "_$s8MusicKit0A11DataRequestVMa",
+    "0x315271c": "_$s8MusicKit0A12CatalogChartV4kindAA0acD4KindOvg",
+    "0x3152728": "_$s8MusicKit0A12CatalogChartV5itemsAA0A14ItemCollectionVyxGvg",
+    "0x3152734": "_$s8MusicKit0A12DataResponseV4data10Foundation0C0Vvg",
+    "0x3152740": "_$s8MusicKit0A12DataResponseVMa",
+    "0x315274c": "_$s8MusicKit0A12SubscriptionV21canPlayCatalogContentSbvg",
+    "0x3152758": "_$s8MusicKit0A12SubscriptionV7currentACvgZ",
+    "0x3152764": "_$s8MusicKit0A12SubscriptionVMa",
+    "0x3152770": "_$s8MusicKit0A13AuthorizationV13currentStatusAC0E0OvgZ",
+    "0x315277c": "_$s8MusicKit0A13AuthorizationV6StatusOMa",
+    "0x3152788": "_$s8MusicKit0A13AuthorizationV7requestAC6StatusOyYaFZ",
+    "0x3152794": "_$s8MusicKit0A14ItemCollectionV12arrayLiteralACyxGxd_tcfC",
+    "0x31527a0": "_$s8MusicKit0A16CatalogChartKindO2eeoiySbAC_ACtFZ",
+    "0x31527ac": "_$s8MusicKit0A16CatalogChartKindOMa",
+    "0x31527b8": "_$s8MusicKit0A17PropertyContainerP4withyxSayAA07Partiala5AsyncC0CyxGGYaKFTj",
+    "0x31527c4": "_$s8MusicKit0A20CatalogChartsRequestV5genre5kinds5typesAcA5GenreVSg_SayAA0aC9ChartKindOGSayAA0acJ11Requestable_pXpGtcfC",
+    "0x31527d0": "_$s8MusicKit0A20CatalogChartsRequestV5limitSiSgvs",
+    "0x31527dc": "_$s8MusicKit0A20CatalogChartsRequestV8responseAA0acD8ResponseVyYaKF",
+    "0x31527e8": "_$s8MusicKit0A20CatalogChartsRequestVMa",
+    "0x31527f4": "_$s8MusicKit0A20CatalogSearchRequestV4term5typesACSS_SayAA0aC10Searchable_pXpGtcfC",
+    "0x3152800": "_$s8MusicKit0A20CatalogSearchRequestV5limitSiSgvs",
+    "0x315280c": "_$s8MusicKit0A20CatalogSearchRequestV8responseAA0acD8ResponseVyYaKF",
+    "0x3152818": "_$s8MusicKit0A20CatalogSearchRequestVMa",
+    "0x3152824": "_$s8MusicKit0A21CatalogChartsResponseV04songD0SayAA0aC5ChartVyAA4SongVGGvg",
+    "0x3152830": "_$s8MusicKit0A21CatalogChartsResponseV08playlistD0SayAA0aC5ChartVyAA8PlaylistVGGvg",
+    "0x315283c": "_$s8MusicKit0A21CatalogChartsResponseVMa",
+    "0x3152848": "_$s8MusicKit0A21CatalogSearchResponseV5songsAA0A14ItemCollectionVyAA4SongVGvg",
+    "0x3152854": "_$s8MusicKit0A21CatalogSearchResponseVMa",
+    "0x3152860": "_$s8MusicKit0A21RecentlyPlayedRequestV5limitSiSgvs",
+    "0x315286c": "_$s8MusicKit0A21RecentlyPlayedRequestV8responseAA0acD8ResponseVyxGyYaKF",
+    "0x3152878": "_$s8MusicKit0A21RecentlyPlayedRequestVACyxGycfC",
+    "0x3152884": "_$s8MusicKit0A22CatalogResourceRequestV8matching7equalToACyxGs7KeyPathCy10FilterTypeAA010FilterableA4ItemPQzqd__G_qd__tcAaJRzlufC",
+    "0x3152890": "_$s8MusicKit0A22CatalogResourceRequestV8responseAA0acD8ResponseVyxGyYaKF",
+    "0x315289c": "_$s8MusicKit0A22PersonalRecommendationV9playlistsAA0A14ItemCollectionVyAA8PlaylistVGvg",
+    "0x31528a8": "_$s8MusicKit0A22PersonalRecommendationVMa",
+    "0x31528b4": "_$s8MusicKit0A22RecentlyPlayedResponseV5itemsAA0A14ItemCollectionVyxGvg",
+    "0x31528c0": "_$s8MusicKit0A23CatalogResourceResponseV5itemsAA0A14ItemCollectionVyxGvg",
+    "0x31528cc": "_$s8MusicKit0A30PersonalRecommendationsRequestV8responseAA0acD8ResponseVyYaKF",
+    "0x31528d8": "_$s8MusicKit0A30PersonalRecommendationsRequestVACycfC",
+    "0x31528e4": "_$s8MusicKit0A30PersonalRecommendationsRequestVMa",
+    "0x31528f0": "_$s8MusicKit0A31PersonalRecommendationsResponseV15recommendationsAA0A14ItemCollectionVyAA0aC14RecommendationVGvg",
+    "0x31528fc": "_$s8MusicKit0A31PersonalRecommendationsResponseVMa",
+    "0x3152908": "_$s8MusicKit0A6PlayerC14PlaybackStatusO2eeoiySbAE_AEtFZ",
+    "0x3152914": "_$s8MusicKit0A6PlayerC14PlaybackStatusOMa",
+    "0x3152920": "_$s8MusicKit0A6PlayerC5QueueC12currentEntryAE0F0VSgvgTj",
+    "0x315292c": "_$s8MusicKit0A6PlayerC5QueueC5EntryV4ItemOMa",
+    "0x3152938": "_$s8MusicKit0A6PlayerC5QueueC5EntryV4itemAG4ItemOSgvg",
+    "0x3152944": "_$s8MusicKit0A6PlayerC5QueueC5EntryVMa",
+    "0x3152950": "_$s8MusicKit0A6PlayerC5StateC14playbackStatusAC08PlaybackF0OvgTj",
+    "0x315295c": "_$s8MusicKit0A6PlayerC5stateAC5StateCvg",
+    "0x3152968": "_$s8MusicKit10SongFilterP2idAA0A6ItemIDVvgTj",
+    "0x3152974": "_$s8MusicKit10SongFilterP4isrcSSSgvgTj",
+    "0x3152980": "_$s8MusicKit12PreviewAssetV3url10Foundation3URLVSgvg",
+    "0x315298c": "_$s8MusicKit12PreviewAssetVMa",
+    "0x3152998": "_$s8MusicKit4SongV10artistNameSSvg",
+    "0x31529a4": "_$s8MusicKit4SongV13previewAssetsSayAA12PreviewAssetVGSgvg",
+    "0x31529b0": "_$s8MusicKit4SongV2idAA0A6ItemIDVvg",
+    "0x31529bc": "_$s8MusicKit4SongV3url10Foundation3URLVSgvg",
+    "0x31529c8": "_$s8MusicKit4SongV4isrcSSSgvg",
+    "0x31529d4": "_$s8MusicKit4SongV5titleSSvg",
+    "0x31529e0": "_$s8MusicKit4SongV7artworkAA7ArtworkVSgvg",
+    "0x31529ec": "_$s8MusicKit4SongVMa",
+    "0x31529f8": "_$s8MusicKit5GenreVMa",
+    "0x3152a04": "_$s8MusicKit5TrackOMa",
+    "0x3152a10": "_$s8MusicKit7ArtworkV3url5width6height10Foundation3URLVSgSi_SitF",
+    "0x3152a1c": "_$s8MusicKit7ArtworkVMa",
+    "0x3152a28": "_$s8MusicKit8PlaylistV6tracksAA0A14ItemCollectionVyAA5TrackOGSgvg",
+    "0x3152a34": "_$s8MusicKit8PlaylistVMa"
+  },
+  "unchanged_signed_r4_native_ranges": [
+    {
+      "label": "data_factory_continuation",
+      "file_offset": "0x8e1250",
+      "bytes": 1264,
+      "original_and_r4_sha256": "4181bb924b4549126975a36f247cfb0eb55cfbaeef35b73eb215932cf66d9683"
+    },
+    {
+      "label": "data_response",
+      "file_offset": "0x8e0a50",
+      "bytes": 264,
+      "original_and_r4_sha256": "7310cfab721bdbddf3f83ac95f26207bd4b7e15a51114bf87cd8ae175c7c9d0e"
+    },
+    {
+      "label": "permission_request",
+      "file_offset": "0x8de240",
+      "bytes": 316,
+      "original_and_r4_sha256": "c558025581a111d6f8dced44c6bc707f47f296475483e237090913b021dfb1fa"
+    },
+    {
+      "label": "catalog_search_init",
+      "file_offset": "0x931c84",
+      "bytes": 1064,
+      "original_and_r4_sha256": "bf1a2f69fcbd94a428692971444b0c1179fcd53f6d7691051da537f54afc36af"
+    },
+    {
+      "label": "catalog_search_response",
+      "file_offset": "0x932bf8",
+      "bytes": 140,
+      "original_and_r4_sha256": "0436a8640769dfa5e125c8a9276f4da5e7e2bdc758c4f30768b67137626ea4bc"
+    }
+  ],
+  "interpretation": "The examined native factory initializes a plain URLRequest and MusicDataRequest(urlRequest:), with no custom developer token or token-provider override found in Main. MusicKit default automatic authorization is the supported static interpretation.",
+  "causal_limit": "Static imports and construction do not establish the re-signed bundle ID MusicKit App Service configuration, current music-account authorization, subscription, or server availability. No guessed XML entitlement repair is supported by the original entitlements.",
+  "account_or_api_actions": "none",
+  "device_runtime": "not tested"
+}
